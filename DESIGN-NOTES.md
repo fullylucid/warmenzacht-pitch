@@ -1,96 +1,141 @@
-# Warmenzacht: design notes (draft 1, 2026-12-08)
+# Warmenzacht: design notes (draft 2, 2026-12-08)
 
-## Materials at intake
-- **Current site:** warmenzacht.nl was registered 2026-11-23 (SIDN; reseller Yourhosting) and serves
-  only a parking page. There was nothing to extract from it.
-- **`library/`:** empty. **Specimen sheet:** empty `media/` folder only.
-- **Design-cue notes:** `file:///Users/zacharyrung/Downloads/valara%20screenshot.html` is a path on
-  Zach's Mac, so this box cannot open it. Requested: upload it (plus its `_files/` folder, or a
-  screenshot) to `library/`, or send the original URL. **When it arrives, the skin is re-derived from
-  it**: every colour and type choice lives in the `:root` role tokens of `index.html`.
+## Design cue (law 6): the client's own reference
+The brief's design-cue file arrived as a screenshot uploaded through the Merritt console
+(`merritt-studio/uploads/warmenzacht/mxep0ujq-valara_screenshot.jpeg`). It shows a homeware shop
+called "Valara". Schyler's instruction: **follow its aesthetic.** Draft 2 does that, and replaces
+draft 1's linen-cupboard concept (built before the cue was reachable; see git history `2003af7`).
 
-## The object (law 6, from-scratch clause): the site IS the Dutch linen cupboard, marked like a merklap
-The client owns one thing so far: the name. *Warm en zacht* means "warm and soft". The Dutch household
-object that carries that promise is the **linnenkast** (linen cupboard), with its linen **marked** in
-red cross-stitch. Girls learned the letters and numerals for that marking on a **merklap** sampler:
-red silk on undyed linen (examples at Museum De Lakenhal and Centraal Museum).
+**The reference's grammar, and where each part landed:**
 
-| Object device | Site component |
+| Valara device | Warmenzacht component |
 |---|---|
-| Oak cupboard, doors opening onto shelves of folded linen | Oak header and footer. Hero `.kast`: the doors swing open once (the page's one hero moment), and each stack links to its product. |
-| Folded stacks on a shelf | Product renders `.v-stack`, standing on an oak shelf (`.floor`) |
-| Red cross-stitch on linen | Crest (a stitched W), product numbers "Nº 01", the single stitched ornament (a tulip pot plus border, reused by cropping) |
-| Linen marked for the household inventory | The stitched number is the article mark. The back office is **Het Linnenboek** (the linen ledger). |
-| Running stitch along a hem | `.stitch` dividers |
-| Sewn-in woven label | Product spec label `.wlab`, the woven-label image view `.wlabel`, footer badges `.hallmark` |
+| Dark brown utility bar: free shipping, returns, secure payment, language | `.util`: free shipping from €150, 14-day cooling-off, secure payment, NL/EN |
+| Cream masthead: centred monogram, wide-tracked serif wordmark, dotted tagline, italic slogan between hairlines, menu left, icons right | `.mast`: W monogram with a small cotton-boll sprig (our own mark, not the V-leaf), WARMENZACHT, "Wonen • Slapen • Verzorgen", *Thuis, maar dan zachter.* ("Home, only softer.") |
+| Uppercase category row with an underline on the active item | `.cats`: sticky, scrolls sideways on phones, and shows a small basket once the masthead scrolls away |
+| Full-width warm photo hero, light serif headline, italic subline, square brown button with arrow | `.hero` (on phones the photo sits above the text instead of under it) |
+| Four-up promise strip with line icons | `.promise` |
+| Three photo tiles with cream caption panels and an arrow | `.tiles`: Slapen / Bad & verzorging / Wonen & sfeer (Sleep / Bath & care / Living & mood); each one filters the collection |
+| "Popular Categories" between long hairlines, with round thumbnails | `.circles`. **These are also the collection filter** (radio inputs, so they work with JS off) |
 
-Palette: undyed linen `#F1EBE0`/`#E7DECF`, bleached linen `#FBF8F3`, oak `#2E2219`/`#3D2D22`,
-merk red `#A3302A`, wool camel `#B98A57`. Type: system serif for names, prices and headings; system
-sans for everything else. No font requests.
+**Palette, pixel-sampled from the screenshot:**
+- Utility bar and footer `#533722`
+- Header cream `#F4EBE4`, page ground `#FAF5F2`
+- Ink `#221912`
+- Button caramel `#744416`
+- Logo bronze `#623F21`
+- Hairline `#8C7F77`
+
+Chart marks use `#8F4A12`, because the button caramel fails the dataviz chroma floor (0.088 < 0.1).
+Type is the system serif at weight 400 (the reference's headings are light, not bold) plus the system
+sans for apparatus. No font requests (Law 3).
+
+## Photography
+- **Source:** [Burst by Shopify](https://www.shopify.com/stock-photos). Licence ("Burst Some Rights
+  Reserved"): free for commercial use, may be modified, no attribution required, photos may not be
+  resold as photos. Read on 2026-12-08.
+- **Why stock:** there is no local image model (4 GB GPU) and no paid image-API key. Unsplash and Pexels
+  refuse scripted access. Burst's shoots come in series (several angles of the same towels, candle or
+  robe), which gives honest 3–5 views per product.
+- **One grade for every photo** (`warm` white balance, lifted warm blacks, cream highlights, −16%
+  saturation) so that mixed sources read as one shoot, like the reference. Bright originals get a
+  lighter grade.
+- **Files:** WebP at 160/600/1200 (products), 600/1000 (tiles), 240 (circles), 800/1600 (hero).
+  3.7 MB total, lazy-loaded below the fold. Hero is 41 KB.
+- **Labelling:** illustrative until the client's product photography arrives, and labelled that way in
+  the footer credit line. Sources are listed at the end of this file.
 
 ## What is real and what is illustrative
-- **Product category inferred from the name:** textiles (throws, bath, bed, living, kitchen). The
-  brief says only "luxury household items". **Confirm with the client.**
-- **The 8 products, prices, unit costs, stock and shipping rates are samples.** The demo credit line
-  says so.
-- **Product images are drawn in CSS** (8 weave patterns × folded, close-up, label, rolled and size
-  views, 3–5 per product). They are honest stand-ins that show the gallery mechanics, and the client's
-  photography drops into the same `.slide` slots. They are not photos and are not presented as photos.
-- **Payments are test-only.** "Bestellen en betalen" ("order and pay") leads to a clearly labelled
-  test-payment step. Nothing is charged.
+- **Catalogue:** 12 sample products across Plaids / Bedlinnen / Bad / Verzorging / Wonen / Keuken,
+  shaped by the reference's range (home, bedding and textiles, beauty and care). Names, prices,
+  specs, costs and stock are samples. **Replace with the client's list.**
+- **Payments:** test-only. "Bestellen en betalen" ("order and pay") leads to a labelled test step.
+  Nothing is charged.
 
 ## Live element (law 4)
-The current weather in **De Bilt** (KNMI's reference station), via Open-Meteo (keyless, CORS, CC BY 4.0,
-credited on the page). It shows the temperature, conditions and feels-like figure, plus a weather-driven
-pick: ≤4 °C hot-water bottle, ≤12 °C Veluwe throw, ≤18 °C Wadden throw, otherwise linen. Seeded values
-are in the markup, and the status line has two honest end states: green "Live · hh:mm" or amber
-"Indicatieve waarden" ("indicative values"). A second live loop: orders and withdrawals placed in the
-shop appear in the Linnenboek **in real time** (storage events across tabs).
+Current weather in **De Bilt** (Open-Meteo; keyless, CC BY 4.0, credited on the page) in a cream
+panel under the hero button, with a pick driven by the feels-like temperature (≤4 °C throw, ≤12 °C
+candle, ≤18 °C cushions, otherwise linen). Seeded values are in the markup. End states: green "Live
+· hh:mm" or amber "Indicatieve waarden" ("indicative values"). Orders and withdrawals placed in the
+shop appear in the Linnenboek **live**, across tabs.
 
 ## Scope coverage (brief → build)
-| Brief asks | Draft 1 |
+| Brief asks | Draft 2 |
 |---|---|
-| Gallery of products, 3–5 pictures each | 8 products. Product pages swipe with scroll-snap, with thumbnails, prev/next and arrow keys. They also work with JS off (`:target`), including CSS-only colour switching. |
-| Cart and checkout | Basket drawer (native `<dialog>`, kept in localStorage). Checkout: contact, address (postcode pattern per NL/BE/DE), standard/evening delivery, iDEAL \| Wero / card / Bancontact / Klarna, order summary with the VAT split. |
-| Secure payments | Demo: test step. **Production: Mollie hosted checkout** (NL-first: iDEAL \| Wero, Bancontact, cards, Klarna). Card and bank data never touch our server (PCI SAQ-A). Payment status arrives by webhook. Stripe Checkout is the alternative if sales are card-heavy or international. |
-| Back office: sales, profits, shipping, returns | `beheer/`: KPIs, revenue chart, **profit build-up** (incl. VAT → VAT → ex VAT → cost of goods → carrier → fees → gross profit), orders with status flow paid → packed → shipped (carrier + tracking) → delivered, returns flow reported → received → refunded, stock cover with reorder flags, CSV export. Shown with sample data. |
-| (Dutch law) | **Herroepingsknop** (one-click withdrawal button), required since **25 June 2026**: `#ontbinden`, also linked from the order confirmation and the footer. It feeds the returns ledger. Also: prices incl. 21% VAT, 14-day cooling-off period, the order button reads "Bestellen en betalen". |
-
-## Production path (for the graduation conversation, not built here)
-Static storefront (this file) + a small server for orders: Mollie Payments API (hosted checkout +
-webhooks) → an order database (e.g. SQLite/Postgres) → the Linnenboek reads that database behind a
-login (Cloudflare Access or passkeys) → carrier label API (PostNL/DHL/Sendcloud) for tracking numbers →
-withdrawal-button confirmation emails. Catalogue and photos from a client-editable source.
+| Gallery of products, 3–5 pictures each | 12 products, 3–5 photos each. The card shows a second photo on hover. The product page is a swipe gallery with thumbnails, prev/next and arrow keys, and it also works with JS off (`:target`). |
+| Cart and checkout | Basket drawer; checkout with NL/BE/DE postcodes, standard/evening delivery, iDEAL \| Wero / card / Bancontact / Klarna, and a VAT split. |
+| Secure payments | Demo: test step. **Production: Mollie hosted checkout** (Dutch-first methods; card and bank data never touch our server, PCI SAQ-A; status by webhook). Stripe Checkout is the alternative. |
+| Back office: sales, profits, shipping, returns | `beheer/` (Het Linnenboek, same palette): KPIs, revenue chart, profit build-up, order and shipping flow with tracking, returns flow, stock cover with reorder flags, CSV export. |
+| Dutch law | **Herroepingsknop** (one-click withdrawal button, required since 25 June 2026): `#ontbinden`, linked from the order confirmation, the menu and the footer, and feeding the returns ledger. Prices incl. 21% VAT, 14-day cooling-off period. |
 
 ## Facts to confirm with the client before production
-KvK number, VAT number, trading address, customer-service contact (all required on a Dutch webshop;
-the footer currently says "volgen bij livegang", i.e. "to follow at launch") · real product list,
-prices, unit costs, photos · shipping carrier and rates, free-shipping threshold, evening delivery
-yes/no · returns policy (who pays return shipping) · languages (NL+EN is built) · whether "LLC" is the
-right entity (a Dutch business would be a BV or eenmanszaak) · Klarna yes/no.
+- **Legal and contact details:** KvK (Chamber of Commerce) number, VAT number, trading address and a
+  service contact. All are required on a Dutch webshop; the footer currently says "volgen bij
+  livegang" ("to follow at launch").
+- **Catalogue:** the real product list, prices, unit costs and photos.
+- **Shipping:** carrier and rates, free-shipping threshold (the reference says €50; this draft uses €150
+  as a sample), whether evening delivery is offered.
+- **Returns:** who pays return shipping.
+- **Payments:** whether Klarna is offered.
+- **Languages:** NL+EN is built.
+- **Entity:** "LLC" in the brief; a Dutch business would normally be a BV or eenmanszaak (sole
+  proprietorship).
 
-## Gate evidence (draft 1)
+## Gate evidence (draft 2)
 - **Width law:** pass at 390/834/1280 on store, product page, basket, checkout and back office
-  (document scrollWidth == viewport). Captured in Chromium. **WebKit not run on this box; verify on
-  Schyler's iPad Safari.**
-- **axe-core:** 0 violations at all three widths × 5 states (store, product page, basket, checkout,
-  back office).
-- **impeccable 3.3.1:** 0 hard-fail findings. Review-judgment items fixed: hero eyebrow removed, wide
-  tracking removed. Deliberate exceptions are documented in `.impeccable/config.json`.
-- **CWV** (390, 4× CPU, slow network, 3 runs): LCP ≈ 0.43 s · CLS ≤ 0.002, flat through a full scroll
-  cycle · tap-to-frame ≈ 50 ms.
-- **JS off:** all 8 cards show, product pages open and stay open while switching images, category
-  filters work, colour swatches recolour the gallery. Ordering needs JS, and a `<noscript>` note says so.
-- **Reduced motion:** 0 running animations, 0 hidden reveals, cupboard doors at their open end state.
-- **Feed blocked:** amber status, seeded 6°. **Feed live:** green status, real reading.
-- **Dataviz six-check:** single series in merk red on `#FBF8F3`: all checks pass. Bars have hover and
-  focus tooltips plus a table view. Light mode only (the site has no dark mode).
+  (Chromium). WebKit can't run on this box (missing system libraries). **Verify on Schyler's iPad
+  Safari.**
+- **axe-core:** 0 violations across 3 widths × 5 states.
+- **impeccable 3.3.1:** 0 hard-fail findings; exceptions are documented in `.impeccable/config.json`.
+- **CWV** (390, 4× CPU, slow network, 3 runs): LCP ≈ 0.54 s (hero image, preloaded) · CLS ≤ 0.003,
+  flat through a full scroll cycle · tap-to-frame ≈ 32 ms.
+- **JS off:** 12 cards, product pages open and keep their images, category filters work.
+- **Reduced motion:** 0 animations, 0 hidden reveals.
+- **Feed blocked:** amber, seeded 6°. **Feed live:** green.
+- **Dataviz six-check** on the chart colour `#8F4A12` against `#FFFDFB`: pass.
 
-## Kit learnings to hand up (do not fork the standard; for the console lead)
-1. **`overflow:hidden` on a section disables `animation-timeline:view()` for everything inside it**,
-   because the section becomes the timeline's scroll container and never scrolls, so the reveals sit
-   frozen. Use `overflow:clip` for bleed containment (§3.4); it clips without creating a scroll
-   container.
-2. **Anchor ornaments by `top`, not `bottom`.** A bottom-anchored engraving moves when the browser
-   paints a half-parsed section on a slow connection. Measured: CLS 0.129 from one 330px engraving;
-   0.002 after re-anchoring.
+## Kit learnings (carried from draft 1, for the console lead)
+1. `overflow:hidden` on a section freezes `animation-timeline:view()` reveals inside it, because the
+   section becomes the timeline's scroll container. Use `overflow:clip`.
+2. Anchor ornaments with `top`, not `bottom`. Bottom anchors shift during streamed paint (measured
+   CLS 0.129 → 0.002).
+3. (new) `pkill -f "<pattern>"` run inside a shell whose own command line contains the pattern kills
+   that shell (exit 144). Use a bracketed pattern such as `http.server 873[2]`.
+
+## Photo sources (Burst by Shopify)
+- https://www.shopify.com/stock-photos/photos/amber-beard-oil-bottle
+- https://www.shopify.com/stock-photos/photos/bathrobe-on-bathroom-door
+- https://www.shopify.com/stock-photos/photos/bedroom-bed-with-brown-throw-pillows
+- https://www.shopify.com/stock-photos/photos/bedroom-side-table-light
+- https://www.shopify.com/stock-photos/photos/book-in-bedroom
+- https://www.shopify.com/stock-photos/photos/candle-burning
+- https://www.shopify.com/stock-photos/photos/candle-light
+- https://www.shopify.com/stock-photos/photos/candle-lit-at-spa
+- https://www.shopify.com/stock-photos/photos/candles-and-spa-towels
+- https://www.shopify.com/stock-photos/photos/close-up-of-a-white-sheets-and-pillow-on-a-cozy-bed
+- https://www.shopify.com/stock-photos/photos/couples-hotel-bath-robes-on-holiday
+- https://www.shopify.com/stock-photos/photos/cozy-light-pink-bed-scene
+- https://www.shopify.com/stock-photos/photos/diy-jar-candle
+- https://www.shopify.com/stock-photos/photos/folded-dusty-blue-and-pink-towels
+- https://www.shopify.com/stock-photos/photos/folded-towels-placed-on-couch
+- https://www.shopify.com/stock-photos/photos/hand-and-a-glass-jar-of-hand-cream
+- https://www.shopify.com/stock-photos/photos/hand-holding-a-white-pump-bottle
+- https://www.shopify.com/stock-photos/photos/hand-holds-a-stainer-from-a-cup-of-tea
+- https://www.shopify.com/stock-photos/photos/hand-lather-lotion-on-in-front-of-a-beige-background
+- https://www.shopify.com/stock-photos/photos/hands-grip-a-thick-wool-blanket
+- https://www.shopify.com/stock-photos/photos/hands-lathered-in-hand-cream-against-beige-background
+- https://www.shopify.com/stock-photos/photos/hotel-toiletries
+- https://www.shopify.com/stock-photos/photos/loftstyle-bedroom-with-throw-pillows
+- https://www.shopify.com/stock-photos/photos/metal-strainer-with-loose-tea-next-to-a-tea-towel
+- https://www.shopify.com/stock-photos/photos/neatly-folded-towels-placed-on-a-bed
+- https://www.shopify.com/stock-photos/photos/oil-dripping-into-jar
+- https://www.shopify.com/stock-photos/photos/spa-candle-towel-and-stones
+- https://www.shopify.com/stock-photos/photos/top-view-of-a-tea-towel-and-container-holding-grain
+- https://www.shopify.com/stock-photos/photos/unmade-dusty-pink-bedding
+- https://www.shopify.com/stock-photos/photos/white-pillows-and-sheets-of-a-bed-unmade
+- https://www.shopify.com/stock-photos/photos/white-pillows-and-sheets-on-an-unmade-bed
+- https://www.shopify.com/stock-photos/photos/white-pump-bottle-sits-on-a-white-porcelain-sink
+- https://www.shopify.com/stock-photos/photos/woman-relaxes-at-hotel
+- https://www.shopify.com/stock-photos/photos/wood-wick-candle-from-above
+- https://www.shopify.com/stock-photos/photos/wood-wick-jar-candle
+- https://www.shopify.com/stock-photos/photos/wooden-cutlery-on-linen
