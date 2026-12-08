@@ -1,0 +1,30 @@
+{
+  "_comment": "Deliberate exceptions, per kit/DESIGN-STANDARD.md Part IV slop gate. Each entry states why; none is a blanket ignore. Hard-fail classes (undersized functional text, contrast, tiny body text): 0 findings.",
+  "exceptions": [
+    {
+      "rule": "clipped-overflow-container",
+      "target": ".shot (all CSS-drawn product views), body",
+      "why": ".shot is an image frame: overflow:hidden crops the drawn textile exactly as a photo would be cropped. It holds no tooltip, menu or popover. body{overflow-x:hidden} is the three-viewport law's mandated backstop. Section bleeds use overflow:clip (not hidden) so scroll-driven reveals keep the root scroller as their timeline."
+    },
+    {
+      "rule": "cramped-padding",
+      "target": ".pdp-sheet (phone), .v-size .sz",
+      "why": "On phones the product gallery is deliberately edge-to-edge (photo convention); the info column below carries its own 20px inset. .sz is a dimension drawing whose labels are absolutely positioned outside the rectangle — the detector reads them as flush children."
+    },
+    {
+      "rule": "cream-palette",
+      "target": "--field #F1EBE0",
+      "why": "Not a reflex off-white: it is the extracted object. The brand name means 'warm and soft' and the design language is the Dutch linen cupboard marked like a merklap (red silk cross-stitch on undyed linen). Undyed linen + merk red #A3302A + oak #2E2219 is that object's palette."
+    },
+    {
+      "rule": "repeating-stripes-gradient",
+      "target": ".stitch, .wlab, .wlabel, weave renders",
+      "why": "The running-stitch divider and the woven-label texture are object devices (a hem's running stitch, a sewn-in label's weave), and the weave renders are stand-ins for product photography until the client's photos arrive."
+    },
+    {
+      "rule": "overused-font",
+      "target": "--sans system stack",
+      "why": "Law 3: no webfont requests; the utility voice is the system stack (SF on Apple, Segoe on Windows, Roboto on Android). The display voice that carries the brand is the system serif stack (Iowan Old Style/Palatino/Charter)."
+    }
+  ]
+}

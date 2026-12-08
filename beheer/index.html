@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Het Linnenboek · Beheer · Warmenzacht</title>
+<meta name="theme-color" content="#2E2219">
+<style>
+:root{
+  --field:#F1EBE0; --field-deep:#E7DECF; --paper:#FBF8F3;
+  --oak:#2E2219; --oak-2:#3D2D22;
+  --ink:#2A201A; --ink-dim:#5F5246; --line:#D6CAB7; --line-soft:#E6DCCC;
+  --merk:#A3302A; --merk-deep:#87261F; --camel-lt:#D9B98F; --on-oak:#F1EBE0; --on-oak-dim:#CBBBA5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --settle:cubic-bezier(.22,.61,.36,1); --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--field);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--merk);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{background:var(--oak);color:var(--on-oak);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;gap:10px 14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.crest{width:38px;height:38px;border-radius:5px;background:var(--field);display:grid;place-items:center;flex:none}
+.crest svg{width:25px;height:25px;stroke:var(--merk);stroke-width:1.7;stroke-linecap:round;fill:none}
+.brand h1{font-size:21px;letter-spacing:.02em}
+.brand small{display:block;font:600 11.5px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-oak-dim)}
+.lang{display:flex;border:1px solid rgba(203,187,165,.35);border-radius:999px;padding:2px}
+.lang button{min-width:44px;min-height:40px;border:0;background:none;border-radius:999px;font-size:12.5px;font-weight:650;letter-spacing:.12em;color:var(--on-oak-dim);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--field);color:var(--oak)}
+.tostore{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(203,187,165,.35);text-decoration:none;font-size:14px;color:var(--on-oak)}
+.tostore:hover,.tostore:focus-visible{background:rgba(255,255,255,.07)}
+.demo{background:#FBEFD9;color:#5E3C0B;border-bottom:1px solid #EBD3A6}
+.demo .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+.demo p{flex:1;min-width:240px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:background-color .2s var(--settle)}
+.btn:hover,.btn:focus-visible{background:rgba(42,32,26,.07)}
+.btn-merk{background:var(--merk);border-color:var(--merk);color:#FBF6EE}
+.btn-merk:hover,.btn-merk:focus-visible{background:var(--merk-deep)}
+.btn-sm{min-height:40px;padding:6px 14px;font-size:13.5px}
+main{padding:30px 0 60px}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filters h2{font-size:26px;flex:1;min-width:200px}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:40px;min-width:64px;border:0;background:none;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink-dim)}
+.seg button[aria-pressed=true]{background:var(--oak);color:var(--on-oak)}
+.panel{background:var(--paper);border-radius:var(--r);box-shadow:0 0 0 1px rgba(46,34,25,.08),0 16px 36px -28px rgba(46,34,25,.5);padding:18px 18px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi .l{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.kpi .v{font:600 clamp(26px,3.4vw,32px)/1.15 var(--serif);margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:13px;color:var(--ink-dim);margin-top:2px}
+.kpi.attn .v{color:var(--merk)}
+.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:14px}
+.panel h3{font-size:19px}
+.panel .sub{font-size:13.5px;color:var(--ink-dim);margin-top:2px}
+.chart{position:relative;margin-top:12px;min-height:220px}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart text{font:12px var(--sans);fill:#6E6155}
+.chart .grid line{stroke:#E6DCCC;stroke-width:1}
+.chart .base{stroke:#BFB09A;stroke-width:1}
+.chart .bar-m{fill:var(--merk)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .hit:focus{outline:none}
+.chart .hit:focus+.bar-m,.chart .hit:hover+.bar-m{fill:var(--merk-deep)}
+.chart .vlab{font:600 12px var(--sans);fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--oak);color:var(--on-oak);font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tip b{font-family:var(--serif);font-size:15px}
+details.tbl{margin-top:10px;font-size:14px}
+details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink-dim);text-decoration:underline;text-underline-offset:3px}
+.pl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pl td{padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.pl td:last-child{text-align:right}
+.pl tr.minus td:last-child{color:var(--ink-dim)}
+.pl tr.tot td{font:600 17px/1.3 var(--serif);border-bottom:0;padding-top:12px}
+.pl .note{font-size:12.5px;color:var(--ink-dim)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sec{margin-top:14px}
+.sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-h h3{flex:1;min-width:160px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--oak);border-color:var(--oak);color:var(--on-oak)}
+.tabs .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.data th{text-align:left;font:600 11.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.data td{padding:10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+table.data td.num,table.data th.num{text-align:right}
+table.data tr.new td{background:#FBF1EA}
+table.data tr.hl td{background:#F6E3DC}
+.oid{font-weight:650;white-space:nowrap}
+.badge{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:var(--merk);color:#FBF6EE;margin-left:6px;vertical-align:1px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--field);white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.st-betaald{color:#7A4E0E;background:#FBEFD9}
+.st-ingepakt{color:#4B4A1E;background:#EFEED8}
+.st-verzonden{color:#24466B;background:#E3ECF5}
+.st-bezorgd{color:#2E5A37;background:#E4EFE4}
+.st-retour,.st-aangemeld{color:#7A2019;background:#F7E9E6}
+.st-ontvangen{color:#24466B;background:#E3ECF5}
+.st-terugbetaald{color:#2E5A37;background:#E4EFE4}
+.st-check{color:#7A4E0E;background:#FBEFD9}
+.muted{color:var(--ink-dim);font-size:13px}
+.lines{font-size:13px;color:var(--ink-dim)}
+.trk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.stockbar{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:6px;max-width:140px}
+.stockbar i{display:block;height:100%;background:var(--ink-dim);border-radius:3px}
+.stockbar.low i{background:var(--merk)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.assume{font-size:13.5px;color:var(--ink-dim)}
+.assume li{margin:3px 0}
+.more{display:flex;justify-content:center;margin-top:12px}
+footer{padding:26px 0 40px;text-align:center;font-size:12.5px;color:var(--ink-dim)}
+@media (max-width:840px){
+  .charts,.cols{grid-template-columns:1fr}
+  table.data thead{display:none}
+  table.data,table.data tbody,table.data tr,table.data td{display:block;width:100%}
+  table.data tr{padding:10px 2px;border-bottom:1px solid var(--line)}
+  table.data td{border:0;padding:3px 0;display:grid;grid-template-columns:8.5em 1fr;gap:10px;text-align:left!important}
+  table.data td::before{content:attr(data-l);font:600 11.5px/1.7 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
+  table.data td.act::before{content:""}
+  .brand{flex:1 1 100%}
+  .bar .lang{margin-right:auto}
+  table.orders tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 2px}
+  table.orders td{display:block;padding:0}
+  table.orders td::before{display:none}
+  table.orders td:nth-child(1){grid-column:1;grid-row:1}
+  table.orders td:nth-child(7){grid-column:2;grid-row:1;text-align:right!important}
+  table.orders td:nth-child(2){grid-column:1;grid-row:2;color:var(--ink-dim);font-size:13px}
+  table.orders td:nth-child(5){grid-column:2;grid-row:2;font:600 16px/1.3 var(--serif);text-align:right!important}
+  table.orders td:nth-child(3){grid-column:1/-1;grid-row:3;margin-top:6px}
+  table.orders td:nth-child(3) .muted{display:inline;margin-left:4px}
+  table.orders td:nth-child(3) .muted::before{content:"· "}
+  table.orders td:nth-child(4){grid-column:1/-1;grid-row:4}
+  table.orders td:nth-child(6),table.orders td:nth-child(8){font-size:13px;color:var(--ink-dim);margin-top:2px}
+  table.orders td:nth-child(6){grid-row:5;grid-column:1}
+  table.orders td:nth-child(8){grid-row:5;grid-column:2;text-align:right!important}
+  table.orders td.act{grid-column:1/-1;grid-row:7;margin-top:8px}
+  table.orders td.act:empty{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="crest" viewBox="0 0 56 56"><path transform="translate(1 1)" d="M1 1l4 4M5 1l-4 4M49 1l4 4M53 1l-4 4M1 7l4 4M5 7l-4 4M49 7l4 4M53 7l-4 4M1 13l4 4M5 13l-4 4M49 13l4 4M53 13l-4 4M1 19l4 4M5 19l-4 4M25 19l4 4M29 19l-4 4M49 19l4 4M53 19l-4 4M1 25l4 4M5 25l-4 4M25 25l4 4M29 25l-4 4M49 25l4 4M53 25l-4 4M1 31l4 4M5 31l-4 4M19 31l4 4M23 31l-4 4M31 31l4 4M35 31l-4 4M49 31l4 4M53 31l-4 4M1 37l4 4M5 37l-4 4M13 37l4 4M17 37l-4 4M37 37l4 4M41 37l-4 4M49 37l4 4M53 37l-4 4M1 43l4 4M5 43l-4 4M7 43l4 4M11 43l-4 4M43 43l4 4M47 43l-4 4M49 43l4 4M53 43l-4 4M1 49l4 4M5 49l-4 4M49 49l4 4M53 49l-4 4"/></symbol></defs></svg>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="crest"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#crest"/></svg></span><div><small data-en="Back office · Warmenzacht">Beheer · Warmenzacht</small><h1 data-en="The Linen Ledger">Het Linnenboek</h1></div></div>
+    <div class="lang" role="group" aria-label="Taal" data-en-aria="Language"><button type="button" data-lang="nl" aria-pressed="true" lang="nl" aria-label="Nederlands">NL</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+    <a class="tostore" href="../" data-en="← To the shop">← Naar de winkel</a>
+  </div>
+</header>
+<aside class="demo" aria-label="Demo">
+  <div class="wrap">
+    <p data-en="Demo: sample data plus the test orders and withdrawals you place in the shop from this browser, live. In production this sits behind a login and is fed by the payment provider and carrier.">Demo: voorbeelddata plus de testbestellingen en ontbindingen die u vanuit deze browser in de winkel plaatst, live. In productie staat dit achter een inlog en wordt het gevoed door de betaalprovider en de vervoerder.</p>
+    <button class="btn btn-sm" type="button" id="reset" data-en="Reset demo">Demo herstellen</button>
+  </div>
+</aside>
+<noscript><div class="wrap" style="padding:20px 20px 0"><p>Het Linnenboek werkt met JavaScript.</p></div></noscript>
+<main class="wrap">
+  <div class="filters">
+    <h2 id="period-h" data-en="Overview">Overzicht</h2>
+    <div class="seg" role="group" aria-label="Periode" data-en-aria="Period" id="range">
+      <button type="button" data-d="7" aria-pressed="false" data-en="7 days">7 dagen</button>
+      <button type="button" data-d="30" aria-pressed="true" data-en="30 days">30 dagen</button>
+      <button type="button" data-d="90" aria-pressed="false" data-en="90 days">90 dagen</button>
+    </div>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Kerncijfers" data-en-aria="Key figures"></section>
+
+  <div class="charts">
+    <section class="panel" aria-labelledby="ch1-h">
+      <h3 id="ch1-h" data-en="Revenue excl. VAT">Omzet excl. btw</h3>
+      <p class="sub" id="ch1-sub"></p>
+      <div class="chart" id="ch1"></div>
+      <details class="tbl"><summary data-en="Show as table">Toon als tabel</summary><table class="pl" id="ch1-t"></table></details>
+    </section>
+    <section class="panel" aria-labelledby="pl-h">
+      <h3 id="pl-h" data-en="How the profit is built">Winstopbouw</h3>
+      <p class="sub" data-en="Selected period, returns refunded are excluded">Gekozen periode, terugbetaalde retouren eruit</p>
+      <table class="pl" id="pl" style="margin-top:10px"></table>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="ch2-h">
+      <h3 id="ch2-h" data-en="Revenue by type">Omzet per soort</h3>
+      <p class="sub" data-en="Excl. VAT, selected period">Excl. btw, gekozen periode</p>
+      <div class="chart" id="ch2" style="min-height:0"></div>
+    </section>
+    <section class="panel" aria-labelledby="as-h">
+      <h3 id="as-h" data-en="Assumptions">Aannames</h3>
+      <p class="sub" data-en="Set once at launch; everything above recalculates.">Eenmalig in te stellen bij livegang; alles hierboven rekent mee.</p>
+      <ul class="assume" id="assume"></ul>
+    </section>
+  </div>
+
+  <section class="panel sec" aria-labelledby="or-h" id="orders">
+    <div class="sec-h"><h3 id="or-h" data-en="Orders &amp; shipping">Bestellingen &amp; verzending</h3><button class="btn btn-sm" type="button" id="csv" data-en="Export CSV">Exporteer CSV</button></div>
+    <div class="tabs" id="otabs" role="group" aria-label="Filter op status" data-en-aria="Filter by status"></div>
+    <table class="data orders"><thead><tr><th data-en="Order">Bestelling</th><th data-en="Date">Datum</th><th data-en="Customer">Klant</th><th data-en="Items">Artikelen</th><th class="num" data-en="Total">Totaal</th><th data-en="Payment">Betaling</th><th data-en="Status">Status</th><th data-en="Shipment">Zending</th><th><span class="vh" data-en="Action">Actie</span></th></tr></thead><tbody id="otbody"></tbody></table>
+    <div class="more"><button class="btn btn-sm" type="button" id="omore" data-en="Show more">Meer tonen</button></div>
+  </section>
+
+  <div class="cols sec">
+    <section class="panel" aria-labelledby="rt-h" id="returns">
+      <div class="sec-h"><h3 id="rt-h" data-en="Returns &amp; withdrawals">Retouren &amp; ontbindingen</h3></div>
+      <table class="data"><thead><tr><th data-en="Return">Retour</th><th data-en="Order">Bestelling</th><th data-en="Reported">Gemeld</th><th class="num" data-en="Refund">Terugbetaling</th><th data-en="Status">Status</th><th><span class="vh" data-en="Action">Actie</span></th></tr></thead><tbody id="rtbody"></tbody></table>
+    </section>
+    <section class="panel" aria-labelledby="st-h" id="stock">
+      <div class="sec-h"><h3 id="st-h" data-en="Stock">Voorraad</h3></div>
+      <table class="data"><thead><tr><th data-en="Item">Artikel</th><th class="num" data-en="In stock">Op voorraad</th><th class="num" data-en="Sold">Verkocht</th><th data-en="Cover">Dekking</th></tr></thead><tbody id="stbody"></tbody></table>
+    </section>
+  </div>
+</main>
+<footer><p data-en="Design concept by Merritt Digital · demonstration build · sample data, prices, costs and carriers are illustrative">Ontwerpconcept door Merritt Digital · demonstratiebuild · voorbeelddata, prijzen, kostprijzen en vervoerders ter illustratie</p></footer>
+
+<script>
+(()=>{
+'use strict';
+const NS='warmenzacht:';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* catalogue: price incl. VAT, cost excl. VAT (cents) — sample figures */
+const CAT={
+ veluwe:{nl:'Plaid Veluwe',en:'Veluwe throw',cat:'plaids',price:18900,cost:7400,stock:14,c:'#BBA988'},
+ wadden:{nl:'Plaid Wadden',en:'Wadden throw',cat:'plaids',price:24500,cost:10200,stock:22,c:'#C99B66'},
+ boucle:{nl:'Kussen Bouclé',en:'Bouclé cushion',cat:'wonen',price:7900,cost:2600,stock:48,c:'#D5C9B5'},
+ zondag:{nl:'Badjas Zondag',en:'Zondag robe',cat:'bad',price:14900,cost:4900,stock:31,c:'#C9A38B'},
+ duin:{nl:'Handdoekenset Duin',en:'Duin towel set',cat:'bad',price:11900,cost:3800,stock:44,c:'#8F9B87'},
+ linnen:{nl:'Dekbedovertrek Linnen',en:'Linen duvet cover',cat:'bed',price:22900,cost:8300,stock:26,c:'#B3A386'},
+ kruik:{nl:'Kruik Haard',en:'Haard hot-water bottle',cat:'wonen',price:5900,cost:1700,stock:11,c:'#BC8D5B'},
+ merklap:{nl:'Theedoeken Merklap',en:'Merklap tea towels',cat:'keuken',price:4500,cost:1200,stock:60,c:'#A3302A'}
+};
+const CATN={plaids:['Plaids','Throws'],bad:['Bad','Bath'],bed:['Bed','Bed'],wonen:['Wonen','Living'],keuken:['Keuken','Kitchen']};
+/* assumptions (estimates — confirm with the client's contracts) */
+const SHIPCOST={std:525,eve:750};           // what the carrier charges per parcel
+const FEE={ideal:[0,29],card:[180,25],bancontact:[0,39],klarna:[299,35]}; // [basis points*0.01 %, fixed cents]
+const fee=(m,tot)=>{const f=FEE[m]||FEE.ideal;return Math.round(tot*f[0]/10000)+f[1]};
+
+const T={
+ nl:{rev:'Omzet excl. btw',gp:'Brutowinst',margin:'marge',orders:'Bestellingen',aov:'Gem. orderwaarde',incl:'incl. btw',toship:'Te verzenden',paidpack:'betaald of ingepakt',ret:'Open retouren',retsub:'aangemeld of onderweg',d:'dagen',perDay:'per dag',perWeek:'per week',week:'week van',
+  pl:[['Omzet incl. btw'],['btw 21%'],['Omzet excl. btw'],['Inkoopwaarde'],['Verzendkosten (vervoerder)'],['Transactiekosten (geschat)'],['Brutowinst']],
+  all:'Alle',betaald:'Betaald',ingepakt:'Ingepakt',verzonden:'Verzonden',bezorgd:'Bezorgd',retour:'Retour',aangemeld:'Aangemeld',ontvangen:'Ontvangen',terugbetaald:'Terugbetaald',check:'Controleren',
+  pack:'Inpakken',send:'Verzenden',deliver:'Bezorgd',receive:'Ontvangen',refund:'Terugbetalen',newb:'Nieuw',unknown:'bestelling niet gevonden',items:'art.',
+  method:{ideal:'iDEAL | Wero',card:'Creditcard',bancontact:'Bancontact',klarna:'Klarna'},
+  ship:{std:'Standaard',eve:'Avond'},cover:'{d} dagen',reorder:'Bijbestellen',none:'Geen',
+  assume:['Verzendkosten vervoerder: € 5,25 standaard, € 7,50 avond per pakket','iDEAL | Wero € 0,29 · Bancontact € 0,39 · creditcard 1,8% + € 0,25 · Klarna 2,99% + € 0,35','Kostprijzen per artikel uit de inkooplijst (voorbeeld)','Teruggestuurde artikelen gaan terug in de voorraad'],
+  resetq:'Nogmaals tikken om testbestellingen te wissen',lab:{o:'Bestelling',d:'Datum',c:'Klant',i:'Artikelen',t:'Totaal',p:'Betaling',s:'Status',z:'Zending',r:'Retour',g:'Gemeld',b:'Terugbetaling',a:'Artikel',v:'Op voorraad',k:'Verkocht',e:'Dekking'}},
+ en:{rev:'Revenue excl. VAT',gp:'Gross profit',margin:'margin',orders:'Orders',aov:'Avg. order value',incl:'incl. VAT',toship:'To ship',paidpack:'paid or packed',ret:'Open returns',retsub:'reported or in transit',d:'days',perDay:'per day',perWeek:'per week',week:'week of',
+  pl:[['Revenue incl. VAT'],['VAT 21%'],['Revenue excl. VAT'],['Cost of goods'],['Shipping (carrier)'],['Transaction fees (est.)'],['Gross profit']],
+  all:'All',betaald:'Paid',ingepakt:'Packed',verzonden:'Shipped',bezorgd:'Delivered',retour:'Return',aangemeld:'Reported',ontvangen:'Received',terugbetaald:'Refunded',check:'Check',
+  pack:'Pack',send:'Ship',deliver:'Delivered',receive:'Receive',refund:'Refund',newb:'New',unknown:'order not found',items:'items',
+  method:{ideal:'iDEAL | Wero',card:'Credit card',bancontact:'Bancontact',klarna:'Klarna'},
+  ship:{std:'Standard',eve:'Evening'},cover:'{d} days',reorder:'Reorder',none:'None',
+  assume:['Carrier cost: €5.25 standard, €7.50 evening per parcel','iDEAL | Wero €0.29 · Bancontact €0.39 · card 1.8% + €0.25 · Klarna 2.99% + €0.35','Unit costs from the purchase list (sample)','Returned items go back into stock'],
+  resetq:'Tap again to clear test orders',lab:{o:'Order',d:'Date',c:'Customer',i:'Items',t:'Total',p:'Payment',s:'Status',z:'Shipment',r:'Return',g:'Reported',b:'Refund',a:'Item',v:'In stock',k:'Sold',e:'Cover'}}
+};
+let lang='nl',days=30,otab='all',olimit=12;
+const t=k=>T[lang][k]??T.nl[k];
+const money=(c,dec=true)=>new Intl.NumberFormat(lang==='nl'?'nl-NL':'en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0}).format(c/100);
+const fdate=(d,o)=>new Date(d).toLocaleString(lang==='nl'?'nl-NL':'en-GB',{timeZone:'Europe/Amsterdam',...(o||{day:'numeric',month:'short'})});
+const DAY=864e5;
+
+/* ---- seeded sample data (deterministic per calendar day) ---- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const FIRST=['Sanne','Daan','Emma','Lucas','Julia','Sem','Tess','Finn','Noor','Bram','Lotte','Jesse','Fleur','Thijs','Eva','Ruben','Anouk','Joris','Maud','Pieter'];
+const LAST=['de Vries','Jansen','Bakker','Visser','Smit','Meijer','de Boer','Mulder','de Groot','Bos','Vos','Peters','Hendriks','van Leeuwen','Dekker','Brouwer','de Wit','Dijkstra','Smits','Willems'];
+const CITY=[['Amsterdam','NL'],['Utrecht','NL'],['Haarlem','NL'],['Den Haag','NL'],['Rotterdam','NL'],['Zwolle','NL'],['Groningen','NL'],['Leiden','NL'],['Amersfoort','NL'],['Nijmegen','NL'],['Delft','NL'],['Gent','BE'],['Antwerpen','BE'],['Leuven','BE'],['Düsseldorf','DE']];
+const SKUS=Object.keys(CAT),WEIGHT={veluwe:5,wadden:3,boucle:4,zondag:3,duin:4,linnen:3,kruik:6,merklap:5};
+function seed(){
+  const r=mulberry(20261208),today=new Date();today.setHours(0,0,0,0);
+  const orders=[],returns=[],seqByMonth={};
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const wpick=()=>{const tot=Object.values(WEIGHT).reduce((a,b)=>a+b,0);let x=r()*tot;for(const s of SKUS){x-=WEIGHT[s];if(x<=0)return s}return SKUS[0]};
+  for(let d=90;d>=0;d--){
+    const day=new Date(today.getTime()-d*DAY),season=1+(90-d)/90*1.1,n=Math.floor(r()*2.6*season+(day.getDay()===0?1:0));
+    for(let k=0;k<n;k++){
+      const ts=new Date(day.getTime()+(8+r()*14)*36e5);if(ts>Date.now())continue;
+      const ym=String(ts.getFullYear()).slice(2)+String(ts.getMonth()+1).padStart(2,'0');seqByMonth[ym]=(seqByMonth[ym]||1000)+1+Math.floor(r()*3);
+      const lines=[],nl=r()<.62?1:r()<.8?2:3;
+      for(let j=0;j<nl;j++){const s=wpick();const ex=lines.find(l=>l.sku===s);if(ex)ex.q++;else lines.push({sku:s,q:r()<.85?1:2,price:s==='linnen'&&r()<.5?26500:CAT[s].price})}
+      const sub=lines.reduce((a,l)=>a+l.price*l.q,0),city=pick(CITY),ship=city[1]==='NL'&&r()<.15?'eve':'std',shipPaid=ship==='eve'?995:sub>=15000?0:695;
+      const pm=r(),pay=city[1]==='BE'&&r()<.6?'bancontact':pm<.64?'ideal':pm<.82?'card':pm<.9?'klarna':'ideal';
+      const age=(Date.now()-ts)/DAY,status=age<.6?'betaald':age<1.4?(r()<.5?'betaald':'ingepakt'):age<3.2?'verzonden':'bezorgd';
+      const id='WZ-'+ym+'-'+seqByMonth[ym];
+      const o={id,ts:ts.toISOString(),src:'seed',status,name:pick(FIRST)+' '+pick(LAST),city:city[0],country:city[1],ship,shipCost:shipPaid,pay,sub,total:sub+shipPaid,lines};
+      if(status==='verzonden'||status==='bezorgd'){o.carrier=city[1]==='DE'||r()<.25?'DHL':'PostNL';o.track=(o.carrier==='PostNL'?'3SWZ':'JVGL')+Math.floor(1e8+r()*9e8)}
+      orders.push(o);
+      if(status==='bezorgd'&&r()<.07){const rs=age>14?'terugbetaald':age>8?(r()<.5?'ontvangen':'terugbetaald'):'aangemeld';returns.push({id:'R-'+(2000+returns.length*7+Math.floor(r()*6)),order:id,ts:new Date(ts.getTime()+(3+r()*5)*DAY).toISOString(),status:rs,src:'seed'})}
+    }
+  }
+  return {orders,returns:returns.filter(x=>new Date(x.ts)<=Date.now())};
+}
+const SEED=seed();
+function data(){
+  const ops=store.get('ops',{}),rops=store.get('retops',{});
+  const local=store.get('orders',[]).map(o=>({...o,lines:(o.lines||[]).map(l=>({sku:l.sku,q:l.q,price:l.price,c:l.c,s:l.s}))}));
+  const orders=[...SEED.orders,...local].map(o=>({...o,...(ops[o.id]||{})})).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const byId=Object.fromEntries(orders.map(o=>[o.id,o]));
+  const returns=[...SEED.returns,...store.get('returns',[])].map(x=>({...x,...(rops[x.id]||{})})).sort((a,b)=>b.ts.localeCompare(a.ts));
+  returns.forEach(x=>{x.o=byId[x.order];if(x.o)x.o.ret=x});
+  return {orders,returns,byId};
+}
+
+/* ---- economics per order ---- */
+function econ(o){
+  const exVat=Math.round(o.total/1.21),vat=o.total-exVat,cogs=o.lines.reduce((a,l)=>a+(CAT[l.sku]?.cost||0)*l.q,0),ship=SHIPCOST[o.ship]||SHIPCOST.std,fees=fee(o.pay,o.total);
+  const refunded=o.ret&&o.ret.status==='terugbetaald';
+  return refunded?{incl:0,vat:0,exVat:0,cogs:0,ship,fees,gp:-(ship+fees)}:{incl:o.total,vat,exVat,cogs,ship,fees,gp:exVat-cogs-ship-fees};
+}
+
+/* ---- render ---- */
+function render(){
+  const D=data(),since=Date.now()-days*DAY,inR=D.orders.filter(o=>new Date(o.ts)>=since);
+  const E=inR.map(econ),sum=k=>E.reduce((a,e)=>a+e[k],0);
+  const rev=sum('exVat'),gp=sum('gp'),incl=sum('incl'),n=inR.length;
+  const toship=D.orders.filter(o=>o.status==='betaald'||o.status==='ingepakt').length;
+  const openRet=D.returns.filter(x=>x.status!=='terugbetaald').length;
+  $('#kpis').innerHTML=[
+    [t('rev'),money(rev,false),`${n} ${t('orders').toLowerCase()} · ${days} ${t('d')}`],
+    [t('gp'),money(gp,false),`${rev?Math.round(gp/rev*100):0}% ${t('margin')}`],
+    [t('aov'),money(n?Math.round(incl/n):0),t('incl')],
+    [t('toship'),toship,t('paidpack'),toship>0],
+    [t('ret'),openRet,t('retsub'),openRet>0]
+  ].map(k=>`<div class="panel kpi${k[3]?' attn':''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  // P&L
+  const pl=T[lang].pl,rows=[[incl],[-sum('vat')],[rev],[-sum('cogs')],[-sum('ship')],[-sum('fees')],[gp]];
+  $('#pl').innerHTML=rows.map((r,i)=>`<tr class="${i===6?'tot':r[0]<0?'minus':''}"><td>${pl[i][0]}</td><td>${r[0]<0?'− '+money(-r[0]):money(r[0])}</td></tr>`).join('');
+  // bars over time
+  const buckets=[],step=days<=7?DAY:7*DAY,nb=days<=7?7:Math.ceil(days/7);
+  const end=new Date();end.setHours(0,0,0,0);const endT=end.getTime()+DAY;
+  for(let i=nb-1;i>=0;i--){const to=endT-i*step,from=to-step;buckets.push({from,v:D.orders.filter(o=>{const x=new Date(o.ts).getTime();return x>=from&&x<to}).reduce((a,o)=>a+econ(o).exVat,0)})}
+  $('#ch1-sub').textContent=days<=7?t('perDay'):t('perWeek');
+  bars($('#ch1'),buckets.map(b=>({k:days<=7?fdate(b.from,{weekday:'short'}):fdate(b.from),full:days<=7?fdate(b.from,{weekday:'long',day:'numeric',month:'long'}):t('week')+' '+fdate(b.from,{day:'numeric',month:'long'}),v:b.v})));
+  $('#ch1-t').innerHTML=buckets.map(b=>`<tr><td>${days<=7?fdate(b.from,{weekday:'short',day:'numeric',month:'short'}):t('week')+' '+fdate(b.from)}</td><td>${money(b.v,false)}</td></tr>`).join('');
+  // by type (single series, horizontal)
+  const byCat={};inR.forEach(o=>{if(o.ret&&o.ret.status==='terugbetaald')return;o.lines.forEach(l=>{const c=CAT[l.sku]?.cat||'wonen';byCat[c]=(byCat[c]||0)+Math.round(l.price*l.q/1.21)})});
+  hbars($('#ch2'),Object.keys(CATN).map(c=>({k:CATN[c][lang==='en'?1:0],v:byCat[c]||0})).sort((a,b)=>b.v-a.v));
+  $('#assume').innerHTML=T[lang].assume.map(a=>`<li>${a}</li>`).join('');
+  renderOrders(D);renderReturns(D);renderStock(D);
+}
+
+function bars(el,data){
+  const W=Math.max(280,el.clientWidth),H=220,P={l:52,r:8,t:18,b:26},iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const max=Math.max(1,...data.map(d=>d.v)),nice=niceMax(max),bw=iw/data.length,barW=Math.max(6,Math.min(46,bw-2*Math.max(2,bw*.18)));
+  const y=v=>P.t+ih-(v/nice)*ih,ticks=[0,.5,1].map(f=>f*nice);
+  const last=data.length-1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc($('#ch1-h').textContent+', '+$('#ch1-sub').textContent)}"><g class="grid" aria-hidden="true">${ticks.map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`).join('')}</g>`;
+  data.forEach((d,i)=>{const cx=P.l+bw*i+bw/2,h=Math.max(0,ih-(y(d.v)-P.t)),x=cx-barW/2,top=y(d.v),r=Math.min(4,h);
+    const path=h<=0?'':`M${x} ${P.t+ih}V${top+r}Q${x} ${top} ${x+r} ${top}H${x+barW-r}Q${x+barW} ${top} ${x+barW} ${top+r}V${P.t+ih}Z`;
+    s+=`<rect class="hit" role="img" x="${P.l+bw*i}" y="${P.t}" width="${bw}" height="${ih}" tabindex="0" data-i="${i}" aria-label="${esc(d.full+': '+money(d.v,false))}"/><path class="bar-m" d="${path}" aria-hidden="true"/>`;
+    if(i%Math.ceil(data.length/7)===0||i===last)s+=`<text x="${cx}" y="${H-6}" text-anchor="middle">${esc(d.k)}</text>`;
+  });
+  if(data[last].v>0)s+=`<text class="vlab" x="${P.l+bw*last+bw/2}" y="${y(data[last].v)-6}" text-anchor="middle">${short(data[last].v)}</text>`;
+  s+=`<line class="base" x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih}" y2="${P.t+ih}"/></svg><div class="tip" role="presentation"></div>`;
+  el.innerHTML=s;
+  const tip=$('.tip',el);
+  const show=e=>{const i=+e.target.dataset.i,d=data[i];if(!d)return;const r=el.getBoundingClientRect(),cx=(P.l+bw*i+bw/2)/W*r.width,cy=y(d.v)/H*r.height;tip.innerHTML=`${esc(d.full)}<br><b>${money(d.v,false)}</b>`;tip.style.left=Math.max(70,Math.min(r.width-70,cx))+'px';tip.style.top=cy+'px';tip.classList.add('on')};
+  $$('.hit',el).forEach(h=>{h.addEventListener('pointerenter',show);h.addEventListener('focus',show);h.addEventListener('pointerleave',()=>tip.classList.remove('on'));h.addEventListener('blur',()=>tip.classList.remove('on'))});
+}
+function hbars(el,data){
+  const W=Math.max(260,el.clientWidth),row=34,lab=78,valW=64,H=data.length*row+4,iw=W-lab-valW-8,max=Math.max(1,...data.map(d=>d.v));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc($('#ch2-h').textContent)}">`;
+  data.forEach((d,i)=>{const y=i*row+6,w=Math.max(d.v?3:0,d.v/max*iw),r=Math.min(4,w/2);
+    s+=`<text x="0" y="${y+15}">${esc(d.k)}</text>`;
+    if(w>0)s+=`<path class="bar-m" d="M${lab} ${y+2}H${lab+w-r}Q${lab+w} ${y+2} ${lab+w} ${y+2+r}V${y+18-r}Q${lab+w} ${y+18} ${lab+w-r} ${y+18}H${lab}Z"/>`;
+    s+=`<text class="vlab" x="${lab+w+8}" y="${y+15}">${money(d.v,false)}</text>`});
+  el.innerHTML=s+'</svg>';
+}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+const short=c=>{const e=c/100;return e>=1000?'€'+(e/1000).toLocaleString(lang==='nl'?'nl-NL':'en-GB',{maximumFractionDigits:1})+'k':'€'+Math.round(e)};
+
+const chip=s=>`<span class="chip st-${s}"><i></i>${t(s)}</span>`;
+const NEXT={betaald:['ingepakt','pack'],ingepakt:['verzonden','send'],verzonden:['bezorgd','deliver']};
+function renderOrders(D){
+  const counts={all:D.orders.length};['betaald','ingepakt','verzonden','bezorgd','retour'].forEach(s=>counts[s]=D.orders.filter(o=>s==='retour'?o.ret:o.status===s).length);
+  $('#otabs').innerHTML=['all','betaald','ingepakt','verzonden','bezorgd','retour'].map(s=>`<button type="button" data-s="${s}" aria-pressed="${otab===s}">${t(s)}<span class="n">${counts[s]}</span></button>`).join('');
+  const list=D.orders.filter(o=>otab==='all'?true:otab==='retour'?o.ret:o.status===otab);
+  const L=T[lang].lab,hl=decodeURIComponent(location.hash.slice(1));
+  $('#otbody').innerHTML=list.slice(0,olimit).map(o=>{const nx=NEXT[o.status];
+    return `<tr id="${esc(o.id)}" class="${o.src==='store'?'new':''}${o.id===hl?' hl':''}">
+<td data-l="${L.o}"><span class="oid">${esc(o.id)}</span>${o.src==='store'?`<span class="badge">${t('newb')}</span>`:''}</td>
+<td data-l="${L.d}">${fdate(o.ts,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
+<td data-l="${L.c}">${esc(o.name)}<div class="muted">${esc(o.city||'')} · ${esc(o.country||'')}</div></td>
+<td data-l="${L.i}" class="lines">${o.lines.map(l=>`${l.q}× ${esc(CAT[l.sku]?CAT[l.sku][lang]:l.sku)}`).join('<br>')}</td>
+<td data-l="${L.t}" class="num">${money(o.total)}</td>
+<td data-l="${L.p}">${T[lang].method[o.pay]||esc(o.pay)}</td>
+<td data-l="${L.s}">${chip(o.status)}${o.ret?' '+chip('retour'):''}</td>
+<td data-l="${L.z}">${o.track?`${esc(o.carrier)} <span class="trk">${esc(o.track)}</span>`:`<span class="muted">${T[lang].ship[o.ship]||''}</span>`}</td>
+<td class="act">${nx?`<button class="btn btn-sm" type="button" data-adv="${esc(o.id)}">${t(nx[1])}</button>`:''}</td></tr>`}).join('');
+  $('#omore').hidden=list.length<=olimit;
+  if(hl&&$('tr.hl')){$('tr.hl').scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname)}
+}
+function renderReturns(D){
+  const L=T[lang].lab,RN={aangemeld:['ontvangen','receive'],ontvangen:['terugbetaald','refund']};
+  $('#rtbody').innerHTML=D.returns.length?D.returns.slice(0,10).map(x=>{const nx=RN[x.status];
+    return `<tr class="${x.src==='store'?'new':''}"><td data-l="${L.r}"><span class="oid">${esc(x.id)}</span>${x.src==='store'?`<span class="badge">${t('newb')}</span>`:''}</td>
+<td data-l="${L.o}">${esc(x.order)}${x.o?'':`<div class="muted">${chip('check')} ${t('unknown')}</div>`}</td>
+<td data-l="${L.g}">${fdate(x.ts)}</td><td data-l="${L.b}" class="num">${x.o?money(x.o.total):'—'}</td>
+<td data-l="${L.s}">${chip(x.status)}</td><td class="act">${nx?`<button class="btn btn-sm" type="button" data-radv="${esc(x.id)}">${t(nx[1])}</button>`:''}</td></tr>`}).join(''):`<tr><td colspan="6" class="muted">${t('none')}</td></tr>`;
+}
+function renderStock(D){
+  /* on-hand = today's counted stock (sample) − shop orders since − 0 + returns received of shop orders */
+  const L=T[lang].lab,since=Date.now()-days*DAY,sold30={},local={},inR={};
+  D.orders.forEach(o=>{const age=Date.now()-new Date(o.ts);o.lines.forEach(l=>{
+    if(age<=30*DAY)sold30[l.sku]=(sold30[l.sku]||0)+l.q;
+    if(new Date(o.ts)>=since)inR[l.sku]=(inR[l.sku]||0)+l.q;
+    if(o.src==='store'){const back=o.ret&&(o.ret.status==='ontvangen'||o.ret.status==='terugbetaald');if(!back)local[l.sku]=(local[l.sku]||0)+l.q}})});
+  $('#stbody').innerHTML=Object.entries(CAT).map(([k,c])=>{const left=Math.max(0,c.stock-(local[k]||0)),rate=(sold30[k]||0)/30,cover=rate?Math.round(left/rate):999,low=cover<21;
+    return `<tr><td data-l="${L.a}"><span class="sw" style="background:${c.c}"></span>${esc(c[lang])}</td><td data-l="${L.v}" class="num">${left}</td><td data-l="${L.k}" class="num">${inR[k]||0}</td>
+<td data-l="${L.e}">${low?`<span class="chip st-retour"><i></i>${t('reorder')}</span> `:''}<span class="muted">${cover>=999?'—':t('cover').replace('{d}',cover)}</span><div class="stockbar${low?' low':''}"><i style="width:${Math.min(100,cover/60*100)}%"></i></div></td></tr>`}).join('');
+}
+
+/* ---- actions ---- */
+$('#range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;$$('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#otabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;otab=b.dataset.s;olimit=12;render()});
+$('#omore').addEventListener('click',()=>{olimit+=24;render()});
+$('#otbody').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b)return;const D=data(),o=D.byId[b.dataset.adv],nx=NEXT[o.status];if(!nx)return;
+  const ops=store.get('ops',{}),p=ops[o.id]||{};p.status=nx[0];if(nx[0]==='verzonden'){p.carrier=o.country==='DE'?'DHL':'PostNL';p.track=(p.carrier==='PostNL'?'3SWZ':'JVGL')+Math.floor(1e8+Math.random()*9e8)}ops[o.id]=p;store.set('ops',ops);render()});
+$('#rtbody').addEventListener('click',e=>{const b=e.target.closest('[data-radv]');if(!b)return;const D=data(),x=D.returns.find(r=>r.id===b.dataset.radv),RN={aangemeld:'ontvangen',ontvangen:'terugbetaald'};if(!x||!RN[x.status])return;
+  const r=store.get('retops',{});r[x.id]={status:RN[x.status]};store.set('retops',r);render()});
+let armed=0;$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent=b.dataset[lang==='en'?'en':'nl']},4000);b.textContent=t('resetq');return}clearTimeout(armed);armed=0;b.textContent=b.dataset[lang==='en'?'en':'nl'];['orders','returns','ops','retops','cart'].forEach(store.del);render()});
+$('#csv').addEventListener('click',()=>{const D=data(),rows=[['order','date','customer','city','country','items','total_incl_vat','revenue_excl_vat','cogs','shipping_cost','fees','gross_profit','payment','status','carrier','tracking']];
+  D.orders.forEach(o=>{const e=econ(o);rows.push([o.id,o.ts,o.name,o.city,o.country,o.lines.map(l=>l.q+'x '+l.sku).join(' '),(o.total/100).toFixed(2),(e.exVat/100).toFixed(2),(e.cogs/100).toFixed(2),(e.ship/100).toFixed(2),(e.fees/100).toFixed(2),(e.gp/100).toFixed(2),o.pay,o.ret?'retour-'+o.ret.status:o.status,o.carrier||'',o.track||''])});
+  const csv=rows.map(r=>r.map(v=>/[",;\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='warmenzacht-bestellingen.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+
+/* ---- language ---- */
+function applyLang(l){lang=l;document.documentElement.lang=l;
+  $$('[data-en]').forEach(el=>{if(el.dataset.nl==null)el.dataset.nl=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en.replace(/&(?!amp;)/g,'&amp;'):el.dataset.nl});
+  $$('[data-en-aria]').forEach(el=>{if(el.dataset.nlAria==null)el.dataset.nlAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enAria:el.dataset.nlAria)});
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));render()}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{store.set('lang',b.dataset.lang);applyLang(b.dataset.lang)}));
+
+/* live: the shop writes, the ledger listens */
+addEventListener('storage',e=>{if(e.key&&e.key.startsWith(NS)&&!e.key.endsWith('lang')&&!e.key.endsWith('cart'))render()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+const saved=store.get('lang',null);
+applyLang(saved||((navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl']).some(x=>/^nl/i.test(x))?'nl':'en'));
+})();
+</script>
+</body>
+</html>
