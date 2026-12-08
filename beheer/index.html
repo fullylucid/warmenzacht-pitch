@@ -108,6 +108,8 @@ table.data tr.hl td{background:#F0E0CF}
 .st-ontvangen{color:#24466B;background:#E3ECF5}
 .st-terugbetaald{color:#2E5A37;background:#E4EFE4}
 .st-check{color:#7A4E0E;background:#FBEFD9}
+.chip.eta-next{color:#5E360F;background:#F3E3D0}
+.chip.eta-std{color:#4F443C;background:#EFE8E1}
 .muted{color:var(--ink-dim);font-size:13px}
 .lines{font-size:13px;color:var(--ink-dim)}
 .trk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
@@ -221,7 +223,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12.5px;color:var(--ink-di
     </section>
   </div>
 </main>
-<footer><p data-en="Design concept by Merritt Digital · demonstration build · sample data, prices, costs and carriers are illustrative">Ontwerpconcept door Merritt Digital · demonstratiebuild · voorbeelddata, prijzen, kostprijzen en vervoerders ter illustratie</p></footer>
+<footer><p data-en="Design concept by Merritt Digital · demonstration build · selling prices indicative; costs, orders, stock and carriers are sample data">Ontwerpconcept door Merritt Digital · demonstratiebuild · verkoopprijzen indicatief; kostprijzen, bestellingen, voorraad en vervoerders zijn voorbeelddata</p></footer>
 
 <script>
 (()=>{
@@ -231,22 +233,52 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* catalogue: price incl. VAT, cost excl. VAT (cents) — sample figures */
+/* catalogue, generated from the client's supplier list (2026-12-08): price = indicative retail incl. VAT; sz = per size
+   [price, cost]; eta = delivery window. This demo is public, so cost, stock and w (sales weight) are SAMPLE figures; the real
+   purchase prices go in only when the back office sits behind a login. */
 const CAT={
- plaid:{nl:'Plaid Veluwe',en:'Veluwe throw',cat:'plaids',price:18900,cost:7200,stock:12,c:'#4E6B6B'},
- linnen:{nl:'Dekbedovertrek Linnen',en:'Linen duvet cover',cat:'bed',price:22900,cost:8300,stock:26,c:'#D9B8AA'},
- wolk:{nl:'Dekbedovertrek Percal',en:'Percale duvet cover',cat:'bed',price:18900,cost:6400,stock:30,c:'#ECE6DE'},
- kussens:{nl:'Sierkussens Herfst',en:'Herfst cushions',cat:'wonen',price:8900,cost:2900,stock:34,c:'#8A6A3A'},
- duin:{nl:'Handdoekenset Duin',en:'Duin towel set',cat:'bad',price:11900,cost:3800,stock:44,c:'#A9BDB2'},
- zondag:{nl:'Badjas Zondag',en:'Zondag robe',cat:'bad',price:14900,cost:4900,stock:31,c:'#EEE9E1'},
- kaars:{nl:'Geurkaars Haardvuur',en:'Haardvuur candle',cat:'wonen',price:3900,cost:900,stock:9,c:'#E8C79A'},
- zeep:{nl:'Handzeep Linde',en:'Linde hand soap',cat:'verzorging',price:2400,cost:600,stock:80,c:'#F2EEE8'},
- badritueel:{nl:'Badritueel Zondagavond',en:'Zondagavond bath ritual',cat:'verzorging',price:4900,cost:1500,stock:40,c:'#D8CBB8'},
- handcreme:{nl:'Handcrème Linde',en:'Linde hand cream',cat:'verzorging',price:2200,cost:500,stock:90,c:'#CFE0E4'},
- olie:{nl:'Lichaamsolie Amber',en:'Amber body oil',cat:'verzorging',price:3400,cost:800,stock:55,c:'#9A5A22'},
- theedoeken:{nl:'Theedoeken Boerenbont',en:'Boerenbont tea towels',cat:'keuken',price:4500,cost:1200,stock:60,c:'#9FB3C2'}
+ "hugg":{nl:"Plaid Hugg",en:"Hugg throw",cat:'plaids',price:2995,cost:692,eta:'next',stock:43,w:6,c:'#A27852',sz:{"150 × 200":[2995,692]}},
+ "sugar":{nl:"Plaid Sugar",en:"Sugar throw",cat:'plaids',price:1195,cost:281,eta:'next',stock:79,w:6,c:'#A27852',sz:{"100 × 150":[1195,281]}},
+ "cottonbee":{nl:"Plaid Cotton Bee",en:"Cotton Bee throw",cat:'plaids',price:3295,cost:853,eta:'next',stock:78,w:6,c:'#A27852',sz:{"150 × 200":[3295,853],"200 × 220":[4795,1242]}},
+ "heavensoft":{nl:"Plaid Heaven Soft",en:"Heaven Soft throw",cat:'plaids',price:6495,cost:1786,eta:'next',stock:86,w:6,c:'#A27852',sz:{"150 × 200":[6495,1786]}},
+ "sweetdreams":{nl:"Plaid Sweet Dreams",en:"Sweet Dreams throw",cat:'plaids',price:5495,cost:1121,eta:'next',stock:44,w:6,c:'#A27852',sz:{"150 × 200":[5495,1121]}},
+ "softcozy":{nl:"Plaid Soft & Cozy",en:"Soft & Cozy throw",cat:'plaids',price:4495,cost:910,eta:'next',stock:71,w:6,c:'#A27852',sz:{"150 × 200":[4495,910]}},
+ "lama":{nl:"Plaid Lama",en:"Lama throw",cat:'plaids',price:3395,cost:773,eta:'next',stock:43,w:6,c:'#A27852',sz:{"150 × 200":[3395,773],"200 × 220":[4895,1115]}},
+ "sherpa":{nl:"Plaid Sherpa",en:"Sherpa throw",cat:'plaids',price:4995,cost:1107,eta:'std',stock:41,w:3,c:'#A27852',sz:{"150 × 200":[4995,1107]}},
+ "everyday-overtrek":{nl:"Dekbedovertrek Every Day",en:"Every Day duvet cover",cat:'bedlinnen',price:3095,cost:644,eta:'std',stock:36,w:2,c:'#D9C2B4',sz:{"150 × 200":[3095,644],"200 × 220":[4295,894]}},
+ "everyday-slopen":{nl:"Kussenslopen Every Day",en:"Every Day pillowcases",cat:'bedlinnen',price:1095,cost:293,eta:'std',stock:21,w:2,c:'#D9C2B4',sz:{"2 × 50 × 70":[1095,293]}},
+ "everyday-laken":{nl:"Laken Every Day",en:"Every Day flat sheet",cat:'bedlinnen',price:1695,cost:469,eta:'std',stock:44,w:2,c:'#D9C2B4',sz:{"150 × 220":[1695,469],"220 × 240":[2795,773]}},
+ "everyday-hoeslaken":{nl:"Hoeslaken Every Day",en:"Every Day fitted sheet",cat:'bedlinnen',price:1995,cost:528,eta:'std',stock:61,w:2,c:'#D9C2B4',sz:{"90 × 200":[1995,528],"160 × 200":[2895,766],"200 × 200":[3495,925]}},
+ "lazytime-hoeslaken":{nl:"Hoeslaken Lazy Time",en:"Lazy Time fitted sheet",cat:'bedlinnen',price:2095,cost:498,eta:'std',stock:58,w:2,c:'#D9C2B4',sz:{"90 × 200":[2095,498],"160 × 200":[2895,688]}},
+ "lazytime-sloop":{nl:"Kussensloop Lazy Time",en:"Lazy Time pillowcase",cat:'bedlinnen',price:595,cost:150,eta:'std',stock:57,w:2,c:'#D9C2B4',sz:{"50 × 70":[595,150]}},
+ "royal":{nl:"Beddengoedset Royal",en:"Royal bed set",cat:'bedlinnen',price:5495,cost:1347,eta:'std',stock:46,w:2,c:'#D9C2B4',sz:{"3-delig":[5495,1347],"4-delig":[8495,2082],"5-delig":[10495,2572]}},
+ "sprei":{nl:"Sprei Doubleface",en:"Doubleface bedspread",cat:'bedlinnen',price:5995,cost:1258,eta:'std',stock:21,w:2,c:'#D9C2B4',sz:{"150 × 240":[5995,1258],"220 × 240":[6495,1363]}},
+ "wolduvet":{nl:"Dekbed Wol",en:"Wool duvet",cat:'dekbedden',price:9495,cost:2289,eta:'std',stock:42,w:1,c:'#ECE6DE',sz:{"140 × 200":[9495,2289],"200 × 220":[11995,2891]}},
+ "relax":{nl:"Dekbed Relax",en:"Relax duvet",cat:'dekbedden',price:4295,cost:885,eta:'std',stock:32,w:1,c:'#ECE6DE',sz:{"150 × 200":[4295,885],"200 × 215":[4595,947]}},
+ "balance":{nl:"Dekbed Balance",en:"Balance duvet",cat:'dekbedden',price:4295,cost:1063,eta:'std',stock:35,w:1,c:'#ECE6DE',sz:{"150 × 200":[4295,1063],"200 × 215":[4595,1138]}},
+ "silverguard":{nl:"Dekbed Silver Guard",en:"Silver Guard duvet",cat:'dekbedden',price:4595,cost:1174,eta:'std',stock:26,w:1,c:'#ECE6DE',sz:{"150 × 200":[4595,1174],"200 × 215":[4995,1276]}},
+ "hoofdkussen":{nl:"Hoofdkussen",en:"Bed pillow",cat:'dekbedden',price:1895,cost:519,eta:'std',stock:39,w:1,c:'#ECE6DE',sz:{"50 × 70":[1895,519]}},
+ "matrasbeschermer":{nl:"Matrasbeschermer",en:"Mattress protector",cat:'bescherming',price:2695,cost:739,eta:'std',stock:22,w:1,c:'#DCE3E6',sz:{"90 × 200":[2695,739],"140 × 200":[2995,821],"160 × 200":[3395,931],"180 × 200":[3695,1013]}},
+ "matrasbeschermer-kids":{nl:"Matrasbeschermer Kids",en:"Kids mattress protector",cat:'bescherming',price:1895,cost:489,eta:'std',stock:22,w:1,c:'#DCE3E6',sz:{"60 × 120":[1895,489],"70 × 140":[2095,541]}},
+ "kussenbeschermer":{nl:"Kussenbeschermer",en:"Pillow protector",cat:'bescherming',price:1095,cost:294,eta:'std',stock:40,w:1,c:'#DCE3E6',sz:{"50 × 70":[1095,294]}},
+ "accent":{nl:"Sierkussen Accent",en:"Accent cushion",cat:'kussens',price:1295,cost:265,eta:'std',stock:37,w:1,c:'#8A6A3A',sz:{"45 × 45":[1295,265]}},
+ "monochrome":{nl:"Sierkussen Monochrome",en:"Monochrome cushion",cat:'kussens',price:1395,cost:294,eta:'std',stock:23,w:1,c:'#8A6A3A',sz:{"45 × 45":[1395,294]}},
+ "lux":{nl:"Sierkussen Lux",en:"Lux cushion",cat:'kussens',price:1595,cost:352,eta:'std',stock:44,w:1,c:'#8A6A3A',sz:{"45 × 45":[1595,352]}},
+ "lama-kussen":{nl:"Sierkussen Lama",en:"Lama cushion",cat:'kussens',price:2395,cost:541,eta:'std',stock:37,w:1,c:'#8A6A3A',sz:{"50 × 50":[2395,541]}},
+ "boho":{nl:"Handdoek Boho",en:"Boho towel",cat:'handdoeken',price:295,cost:77,eta:'std',stock:56,w:2,c:'#A9BDB2',sz:{"30 × 50":[295,77],"50 × 90":[795,208],"70 × 140":[1595,418]}},
+ "mystic":{nl:"Handdoek Mystic",en:"Mystic towel",cat:'handdoeken',price:295,cost:72,eta:'std',stock:30,w:2,c:'#A9BDB2',sz:{"30 × 50":[295,72],"50 × 90":[695,169],"70 × 140":[1495,363]}},
+ "merilin-handdoek":{nl:"Handdoek Merilin",en:"Merilin towel",cat:'handdoeken',price:295,cost:67,eta:'std',stock:40,w:2,c:'#A9BDB2',sz:{"30 × 50":[295,67],"50 × 90":[795,180],"70 × 140":[1595,361]}},
+ "betty":{nl:"Handdoek Betty",en:"Betty towel",cat:'handdoeken',price:295,cost:82,eta:'std',stock:44,w:2,c:'#A9BDB2',sz:{"30 × 50":[295,82],"50 × 90":[695,194],"70 × 140":[1495,418]}},
+ "bellissima":{nl:"Handdoek Bellissima",en:"Bellissima towel",cat:'handdoeken',price:295,cost:62,eta:'std',stock:30,w:2,c:'#A9BDB2',sz:{"30 × 50":[295,62],"50 × 90":[795,167],"70 × 140":[1595,335]}},
+ "wafel":{nl:"Badlaken Bella · Paola · Carla",en:"Bella · Paola · Carla bath towel",cat:'handdoeken',price:1095,cost:300,eta:'std',stock:35,w:2,c:'#A9BDB2',sz:{"70 × 140":[1095,300]}},
+ "merilin-badjas":{nl:"Badjas Merilin",en:"Merilin bathrobe",cat:'badjassen',price:4995,cost:1089,eta:'std',stock:59,w:1,c:'#C9B9A6',sz:{"S/M":[4995,1089],"L/XL":[4995,1089],"XXL":[4995,1089]}},
+ "treasure":{nl:"Badjas Treasure",en:"Treasure bathrobe",cat:'badjassen',price:6495,cost:1719,eta:'std',stock:25,w:1,c:'#C9B9A6',sz:{"S/M":[6495,1719],"L/XL":[6495,1719],"XXL":[6495,1719]}},
+ "chic":{nl:"Badjas Chic",en:"Chic bathrobe",cat:'badjassen',price:6995,cost:1693,eta:'std',stock:19,w:1,c:'#C9B9A6',sz:{"S/M":[6995,1693],"L/XL":[6995,1693],"XXL":[6995,1693]}},
+ "classic":{nl:"Badjas Classic",en:"Classic bathrobe",cat:'badjassen',price:5495,cost:1218,eta:'std',stock:60,w:1,c:'#C9B9A6',sz:{"S/M":[5495,1218],"L/XL":[5495,1218],"XXL":[5495,1218]}},
+ "holiday":{nl:"Badjas Holiday",en:"Holiday bathrobe",cat:'badjassen',price:5495,cost:1167,eta:'std',stock:57,w:1,c:'#C9B9A6',sz:{"S/M":[5495,1167],"L/XL":[5495,1167],"XXL":[5495,1167]}},
+ "weekend":{nl:"Badjas Weekend",en:"Weekend bathrobe",cat:'badjassen',price:4995,cost:1240,eta:'std',stock:46,w:1,c:'#C9B9A6',sz:{"S/M":[4995,1240],"L/XL":[4995,1240],"XXL":[4995,1240]}}
 };
-const CATN={plaids:['Plaids','Throws'],bed:['Bedlinnen','Bed linen'],bad:['Bad','Bath'],verzorging:['Verzorging','Care'],wonen:['Wonen','Living'],keuken:['Keuken','Kitchen']};
+const CATN={plaids:["Plaids","Throws"],bedlinnen:["Bedlinnen","Bed linen"],dekbedden:["Dekbedden","Duvets"],bescherming:["Beschermers","Protectors"],kussens:["Sierkussens","Cushions"],handdoeken:["Handdoeken","Towels"],badjassen:["Badjassen","Bathrobes"]};
 /* assumptions (estimates — confirm with the client's contracts) */
 const SHIPCOST={std:525,eve:750};           // what the carrier charges per parcel
 const FEE={ideal:[0,29],card:[180,25],bancontact:[0,39],klarna:[299,35]}; // [basis points*0.01 %, fixed cents]
@@ -258,16 +290,16 @@ const T={
   all:'Alle',betaald:'Betaald',ingepakt:'Ingepakt',verzonden:'Verzonden',bezorgd:'Bezorgd',retour:'Retour',aangemeld:'Aangemeld',ontvangen:'Ontvangen',terugbetaald:'Terugbetaald',check:'Controleren',
   pack:'Inpakken',send:'Verzenden',deliver:'Bezorgd',receive:'Ontvangen',refund:'Terugbetalen',newb:'Nieuw',unknown:'bestelling niet gevonden',items:'art.',
   method:{ideal:'iDEAL | Wero',card:'Creditcard',bancontact:'Bancontact',klarna:'Klarna'},
-  ship:{std:'Standaard',eve:'Avond'},cover:'{d} dagen',reorder:'Bijbestellen',none:'Geen',
-  assume:['Verzendkosten vervoerder: € 5,25 standaard, € 7,50 avond per pakket','iDEAL | Wero € 0,29 · Bancontact € 0,39 · creditcard 1,8% + € 0,25 · Klarna 2,99% + € 0,35','Kostprijzen per artikel uit de inkooplijst (voorbeeld)','Teruggestuurde artikelen gaan terug in de voorraad'],
+  ship:{std:'Standaard',eve:'Avond'},eta:{next:'Morgen in huis',mixed:'Deels morgen',std:'5–7 dagen',abroad:'5–7 dagen'},by:'uiterlijk {d}',nextq:'{n} morgen in huis',nextTag:'Morgen',cover:'{d} dagen',reorder:'Bijbestellen',none:'Geen',
+  assume:['Kostprijzen: voorbeeldwaarden; de echte inkoopprijzen komen erin zodra het beheer achter een inlog staat','Verkoopprijzen indicatief, tot de klant ze vaststelt','Levering: 7 plaids morgen in huis (binnen Nederland), al het andere 5–7 dagen','Verzendkosten vervoerder: € 5,25 standaard, € 7,50 avond per pakket','iDEAL | Wero € 0,29 · Bancontact € 0,39 · creditcard 1,8% + € 0,25 · Klarna 2,99% + € 0,35','Teruggestuurde artikelen gaan terug in de voorraad'],
   resetq:'Nogmaals tikken om testbestellingen te wissen',lab:{o:'Bestelling',d:'Datum',c:'Klant',i:'Artikelen',t:'Totaal',p:'Betaling',s:'Status',z:'Zending',r:'Retour',g:'Gemeld',b:'Terugbetaling',a:'Artikel',v:'Op voorraad',k:'Verkocht',e:'Dekking'}},
  en:{rev:'Revenue excl. VAT',gp:'Gross profit',margin:'margin',orders:'Orders',aov:'Avg. order value',incl:'incl. VAT',toship:'To ship',paidpack:'paid or packed',ret:'Open returns',retsub:'reported or in transit',d:'days',perDay:'per day',perWeek:'per week',week:'week of',
   pl:[['Revenue incl. VAT'],['VAT 21%'],['Revenue excl. VAT'],['Cost of goods'],['Shipping (carrier)'],['Transaction fees (est.)'],['Gross profit']],
   all:'All',betaald:'Paid',ingepakt:'Packed',verzonden:'Shipped',bezorgd:'Delivered',retour:'Return',aangemeld:'Reported',ontvangen:'Received',terugbetaald:'Refunded',check:'Check',
   pack:'Pack',send:'Ship',deliver:'Delivered',receive:'Receive',refund:'Refund',newb:'New',unknown:'order not found',items:'items',
   method:{ideal:'iDEAL | Wero',card:'Credit card',bancontact:'Bancontact',klarna:'Klarna'},
-  ship:{std:'Standard',eve:'Evening'},cover:'{d} days',reorder:'Reorder',none:'None',
-  assume:['Carrier cost: €5.25 standard, €7.50 evening per parcel','iDEAL | Wero €0.29 · Bancontact €0.39 · card 1.8% + €0.25 · Klarna 2.99% + €0.35','Unit costs from the purchase list (sample)','Returned items go back into stock'],
+  ship:{std:'Standard',eve:'Evening'},eta:{next:'Next-day',mixed:'Partly next-day',std:'5–7 days',abroad:'5–7 days'},by:'by {d}',nextq:'{n} next-day',nextTag:'Next-day',cover:'{d} days',reorder:'Reorder',none:'None',
+  assume:['Unit costs: sample values; the real purchase prices go in once the back office is behind a login','Selling prices indicative, until the client sets them','Delivery: 7 throws next-day (within the Netherlands), everything else 5–7 days','Carrier cost: €5.25 standard, €7.50 evening per parcel','iDEAL | Wero €0.29 · Bancontact €0.39 · card 1.8% + €0.25 · Klarna 2.99% + €0.35','Returned items go back into stock'],
   resetq:'Tap again to clear test orders',lab:{o:'Order',d:'Date',c:'Customer',i:'Items',t:'Total',p:'Payment',s:'Status',z:'Shipment',r:'Return',g:'Reported',b:'Refund',a:'Item',v:'In stock',k:'Sold',e:'Cover'}}
 };
 let lang='nl',days=30,otab='all',olimit=12;
@@ -281,7 +313,10 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 const FIRST=['Sanne','Daan','Emma','Lucas','Julia','Sem','Tess','Finn','Noor','Bram','Lotte','Jesse','Fleur','Thijs','Eva','Ruben','Anouk','Joris','Maud','Pieter'];
 const LAST=['de Vries','Jansen','Bakker','Visser','Smit','Meijer','de Boer','Mulder','de Groot','Bos','Vos','Peters','Hendriks','van Leeuwen','Dekker','Brouwer','de Wit','Dijkstra','Smits','Willems'];
 const CITY=[['Amsterdam','NL'],['Utrecht','NL'],['Haarlem','NL'],['Den Haag','NL'],['Rotterdam','NL'],['Zwolle','NL'],['Groningen','NL'],['Leiden','NL'],['Amersfoort','NL'],['Nijmegen','NL'],['Delft','NL'],['Gent','BE'],['Antwerpen','BE'],['Leuven','BE'],['Düsseldorf','DE']];
-const SKUS=Object.keys(CAT),WEIGHT={plaid:5,linnen:3,wolk:3,kussens:3,duin:4,zondag:3,kaars:7,zeep:5,badritueel:3,handcreme:5,olie:3,theedoeken:4};
+const SKUS=Object.keys(CAT),WEIGHT=Object.fromEntries(SKUS.map(s=>[s,CAT[s].w||1]));
+/* delivery promise per order: next-day only when every line is next-day and it ships within NL */
+const orderEta=(lines,country)=>{const n=lines.filter(l=>CAT[l.sku]?.eta==='next').length;if(!n)return 'std';if(country!=='NL')return 'abroad';return n===lines.length?'next':'mixed'};
+const dueBy=o=>new Date(new Date(o.ts).getTime()+((o.eta||'std')==='std'||o.eta==='abroad'?7:1)*DAY);
 function seed(){
   const r=mulberry(20261208),today=new Date();today.setHours(0,0,0,0);
   const orders=[],returns=[],seqByMonth={};
@@ -293,12 +328,14 @@ function seed(){
       const ts=new Date(day.getTime()+(8+r()*14)*36e5);if(ts>Date.now())continue;
       const ym=String(ts.getFullYear()).slice(2)+String(ts.getMonth()+1).padStart(2,'0');seqByMonth[ym]=(seqByMonth[ym]||1000)+1+Math.floor(r()*3);
       const lines=[],nl=r()<.62?1:r()<.8?2:3;
-      for(let j=0;j<nl;j++){const s=wpick();const ex=lines.find(l=>l.sku===s);if(ex)ex.q++;else lines.push({sku:s,q:r()<.85?1:2,price:s==='linnen'&&r()<.5?26500:s==='wolk'&&r()<.5?21900:CAT[s].price})}
+      for(let j=0;j<nl;j++){const s=wpick();const ex=lines.find(l=>l.sku===s);if(ex){ex.q++;continue}const z=Object.entries(CAT[s].sz),zz=z[Math.floor(r()*z.length)];lines.push({sku:s,q:r()<.85?1:2,price:zz[1][0],s:zz[0]})}
       const sub=lines.reduce((a,l)=>a+l.price*l.q,0),city=pick(CITY),ship=city[1]==='NL'&&r()<.15?'eve':'std',shipPaid=ship==='eve'?995:sub>=15000?0:695;
       const pm=r(),pay=city[1]==='BE'&&r()<.6?'bancontact':pm<.64?'ideal':pm<.82?'card':pm<.9?'klarna':'ideal';
-      const age=(Date.now()-ts)/DAY,status=age<.6?'betaald':age<1.4?(r()<.5?'betaald':'ingepakt'):age<3.2?'verzonden':'bezorgd';
+      const eta=orderEta(lines,city[1]),fast=eta==='next',age=(Date.now()-ts)/DAY,arrive=fast?1:5+r()*2;
+      /* the next-day parcel of a mixed order leaves the same day; the order counts as delivered once the 5–7-day part arrives */
+      const status=fast?(age<.3?'betaald':age<1?'verzonden':'bezorgd'):eta==='mixed'?(age<.3?'betaald':age<arrive?'verzonden':'bezorgd'):(age<.8?'betaald':age<2?(r()<.5?'betaald':'ingepakt'):age<arrive?'verzonden':'bezorgd');
       const id='WZ-'+ym+'-'+seqByMonth[ym];
-      const o={id,ts:ts.toISOString(),src:'seed',status,name:pick(FIRST)+' '+pick(LAST),city:city[0],country:city[1],ship,shipCost:shipPaid,pay,sub,total:sub+shipPaid,lines};
+      const o={id,ts:ts.toISOString(),src:'seed',status,name:pick(FIRST)+' '+pick(LAST),city:city[0],country:city[1],ship,shipCost:shipPaid,pay,sub,total:sub+shipPaid,eta,lines};
       if(status==='verzonden'||status==='bezorgd'){o.carrier=city[1]==='DE'||r()<.25?'DHL':'PostNL';o.track=(o.carrier==='PostNL'?'3SWZ':'JVGL')+Math.floor(1e8+r()*9e8)}
       orders.push(o);
       if(status==='bezorgd'&&r()<.07){const rs=age>14?'terugbetaald':age>8?(r()<.5?'ontvangen':'terugbetaald'):'aangemeld';returns.push({id:'R-'+(2000+returns.length*7+Math.floor(r()*6)),order:id,ts:new Date(ts.getTime()+(3+r()*5)*DAY).toISOString(),status:rs,src:'seed'})}
@@ -309,7 +346,7 @@ function seed(){
 const SEED=seed();
 function data(){
   const ops=store.get('ops',{}),rops=store.get('retops',{});
-  const local=store.get('orders',[]).map(o=>({...o,lines:(o.lines||[]).map(l=>({sku:l.sku,q:l.q,price:l.price,c:l.c,s:l.s}))}));
+  const local=store.get('orders',[]).map(o=>({...o,lines:(o.lines||[]).map(l=>({sku:l.sku,q:l.q,price:l.price,c:l.c,s:l.s,name:l.name}))})).map(o=>({...o,eta:o.eta||orderEta(o.lines,o.country)}));
   const orders=[...SEED.orders,...local].map(o=>({...o,...(ops[o.id]||{})})).sort((a,b)=>b.ts.localeCompare(a.ts));
   const byId=Object.fromEntries(orders.map(o=>[o.id,o]));
   const returns=[...SEED.returns,...store.get('returns',[])].map(x=>({...x,...(rops[x.id]||{})})).sort((a,b)=>b.ts.localeCompare(a.ts));
@@ -319,7 +356,7 @@ function data(){
 
 /* ---- economics per order ---- */
 function econ(o){
-  const exVat=Math.round(o.total/1.21),vat=o.total-exVat,cogs=o.lines.reduce((a,l)=>a+(CAT[l.sku]?.cost||0)*l.q,0),ship=SHIPCOST[o.ship]||SHIPCOST.std,fees=fee(o.pay,o.total);
+  const exVat=Math.round(o.total/1.21),vat=o.total-exVat,cogs=o.lines.reduce((a,l)=>{const C=CAT[l.sku];return a+(C?(C.sz[l.s]?C.sz[l.s][1]:C.cost):0)*l.q},0),ship=SHIPCOST[o.ship]||SHIPCOST.std,fees=fee(o.pay,o.total);
   const refunded=o.ret&&o.ret.status==='terugbetaald';
   return refunded?{incl:0,vat:0,exVat:0,cogs:0,ship,fees,gp:-(ship+fees)}:{incl:o.total,vat,exVat,cogs,ship,fees,gp:exVat-cogs-ship-fees};
 }
@@ -329,13 +366,13 @@ function render(){
   const D=data(),since=Date.now()-days*DAY,inR=D.orders.filter(o=>new Date(o.ts)>=since);
   const E=inR.map(econ),sum=k=>E.reduce((a,e)=>a+e[k],0);
   const rev=sum('exVat'),gp=sum('gp'),incl=sum('incl'),n=inR.length;
-  const toship=D.orders.filter(o=>o.status==='betaald'||o.status==='ingepakt').length;
+  const unshipped=D.orders.filter(o=>o.status==='betaald'||o.status==='ingepakt'),toship=unshipped.length,urgent=unshipped.filter(o=>o.eta==='next'||o.eta==='mixed').length;
   const openRet=D.returns.filter(x=>x.status!=='terugbetaald').length;
   $('#kpis').innerHTML=[
     [t('rev'),money(rev,false),`${n} ${t('orders').toLowerCase()} · ${days} ${t('d')}`],
     [t('gp'),money(gp,false),`${rev?Math.round(gp/rev*100):0}% ${t('margin')}`],
     [t('aov'),money(n?Math.round(incl/n):0),t('incl')],
-    [t('toship'),toship,t('paidpack'),toship>0],
+    [t('toship'),toship,t('paidpack')+(urgent?' · '+t('nextq').replace('{n}',urgent):''),toship>0],
     [t('ret'),openRet,t('retsub'),openRet>0]
   ].map(k=>`<div class="panel kpi${k[3]?' attn':''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
   // P&L
@@ -349,7 +386,7 @@ function render(){
   bars($('#ch1'),buckets.map(b=>({k:days<=7?fdate(b.from,{weekday:'short'}):fdate(b.from),full:days<=7?fdate(b.from,{weekday:'long',day:'numeric',month:'long'}):t('week')+' '+fdate(b.from,{day:'numeric',month:'long'}),v:b.v})));
   $('#ch1-t').innerHTML=buckets.map(b=>`<tr><td>${days<=7?fdate(b.from,{weekday:'short',day:'numeric',month:'short'}):t('week')+' '+fdate(b.from)}</td><td>${money(b.v,false)}</td></tr>`).join('');
   // by type (single series, horizontal)
-  const byCat={};inR.forEach(o=>{if(o.ret&&o.ret.status==='terugbetaald')return;o.lines.forEach(l=>{const c=CAT[l.sku]?.cat||'wonen';byCat[c]=(byCat[c]||0)+Math.round(l.price*l.q/1.21)})});
+  const byCat={};inR.forEach(o=>{if(o.ret&&o.ret.status==='terugbetaald')return;o.lines.forEach(l=>{const c=CAT[l.sku]?.cat;if(!c)return;byCat[c]=(byCat[c]||0)+Math.round(l.price*l.q/1.21)})});
   hbars($('#ch2'),Object.keys(CATN).map(c=>({k:CATN[c][lang==='en'?1:0],v:byCat[c]||0})).sort((a,b)=>b.v-a.v));
   $('#assume').innerHTML=T[lang].assume.map(a=>`<li>${a}</li>`).join('');
   renderOrders(D);renderReturns(D);renderStock(D);
@@ -397,11 +434,11 @@ function renderOrders(D){
 <td data-l="${L.o}"><span class="oid">${esc(o.id)}</span>${o.src==='store'?`<span class="badge">${t('newb')}</span>`:''}</td>
 <td data-l="${L.d}">${fdate(o.ts,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
 <td data-l="${L.c}">${esc(o.name)}<div class="muted">${esc(o.city||'')} · ${esc(o.country||'')}</div></td>
-<td data-l="${L.i}" class="lines">${o.lines.map(l=>`${l.q}× ${esc(CAT[l.sku]?CAT[l.sku][lang]:l.sku)}`).join('<br>')}</td>
+<td data-l="${L.i}" class="lines">${o.lines.map(l=>`${l.q}× ${esc(CAT[l.sku]?CAT[l.sku][lang]:l.name||l.sku)}`).join('<br>')}</td>
 <td data-l="${L.t}" class="num">${money(o.total)}</td>
 <td data-l="${L.p}">${T[lang].method[o.pay]||esc(o.pay)}</td>
 <td data-l="${L.s}">${chip(o.status)}${o.ret?' '+chip('retour'):''}</td>
-<td data-l="${L.z}">${o.track?`${esc(o.carrier)} <span class="trk">${esc(o.track)}</span>`:`<span class="muted">${T[lang].ship[o.ship]||''}</span>`}</td>
+<td data-l="${L.z}">${o.track?`${esc(o.carrier)} <span class="trk">${esc(o.track)}</span>`:`<span class="chip eta-${o.eta==='next'||o.eta==='mixed'?'next':'std'}">${T[lang].eta[o.eta]||T[lang].eta.std}</span><div class="muted">${t('by').replace('{d}',fdate(dueBy(o),{weekday:'short',day:'numeric',month:'short'}))} · ${T[lang].ship[o.ship]||''}</div>`}</td>
 <td class="act">${nx?`<button class="btn btn-sm" type="button" data-adv="${esc(o.id)}">${t(nx[1])}</button>`:''}</td></tr>`}).join('');
   $('#omore').hidden=list.length<=olimit;
   if(hl&&$('tr.hl')){$('tr.hl').scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname)}
@@ -422,7 +459,7 @@ function renderStock(D){
     if(new Date(o.ts)>=since)inR[l.sku]=(inR[l.sku]||0)+l.q;
     if(o.src==='store'){const back=o.ret&&(o.ret.status==='ontvangen'||o.ret.status==='terugbetaald');if(!back)local[l.sku]=(local[l.sku]||0)+l.q}})});
   $('#stbody').innerHTML=Object.entries(CAT).map(([k,c])=>{const left=Math.max(0,c.stock-(local[k]||0)),rate=(sold30[k]||0)/30,cover=rate?Math.round(left/rate):999,low=cover<21;
-    return `<tr><td data-l="${L.a}"><span class="sw" style="background:${c.c}"></span>${esc(c[lang])}</td><td data-l="${L.v}" class="num">${left}</td><td data-l="${L.k}" class="num">${inR[k]||0}</td>
+    return `<tr><td data-l="${L.a}"><span class="sw" style="background:${c.c}"></span>${esc(c[lang])}${c.eta==='next'?` <span class="chip eta-next">${t('nextTag')}</span>`:''}</td><td data-l="${L.v}" class="num">${left}</td><td data-l="${L.k}" class="num">${inR[k]||0}</td>
 <td data-l="${L.e}">${low?`<span class="chip st-retour"><i></i>${t('reorder')}</span> `:''}<span class="muted">${cover>=999?'—':t('cover').replace('{d}',cover)}</span><div class="stockbar${low?' low':''}"><i style="width:${Math.min(100,cover/60*100)}%"></i></div></td></tr>`}).join('');
 }
 
@@ -435,8 +472,8 @@ $('#otbody').addEventListener('click',e=>{const b=e.target.closest('[data-adv]')
 $('#rtbody').addEventListener('click',e=>{const b=e.target.closest('[data-radv]');if(!b)return;const D=data(),x=D.returns.find(r=>r.id===b.dataset.radv),RN={aangemeld:'ontvangen',ontvangen:'terugbetaald'};if(!x||!RN[x.status])return;
   const r=store.get('retops',{});r[x.id]={status:RN[x.status]};store.set('retops',r);render()});
 let armed=0;$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent=b.dataset[lang==='en'?'en':'nl']},4000);b.textContent=t('resetq');return}clearTimeout(armed);armed=0;b.textContent=b.dataset[lang==='en'?'en':'nl'];['orders','returns','ops','retops','cart'].forEach(store.del);render()});
-$('#csv').addEventListener('click',()=>{const D=data(),rows=[['order','date','customer','city','country','items','total_incl_vat','revenue_excl_vat','cogs','shipping_cost','fees','gross_profit','payment','status','carrier','tracking']];
-  D.orders.forEach(o=>{const e=econ(o);rows.push([o.id,o.ts,o.name,o.city,o.country,o.lines.map(l=>l.q+'x '+l.sku).join(' '),(o.total/100).toFixed(2),(e.exVat/100).toFixed(2),(e.cogs/100).toFixed(2),(e.ship/100).toFixed(2),(e.fees/100).toFixed(2),(e.gp/100).toFixed(2),o.pay,o.ret?'retour-'+o.ret.status:o.status,o.carrier||'',o.track||''])});
+$('#csv').addEventListener('click',()=>{const D=data(),rows=[['order','date','customer','city','country','items','total_incl_vat','revenue_excl_vat','cogs','shipping_cost','fees','gross_profit','payment','status','delivery','due_by','carrier','tracking']];
+  D.orders.forEach(o=>{const e=econ(o);rows.push([o.id,o.ts,o.name,o.city,o.country,o.lines.map(l=>l.q+'x '+l.sku).join(' '),(o.total/100).toFixed(2),(e.exVat/100).toFixed(2),(e.cogs/100).toFixed(2),(e.ship/100).toFixed(2),(e.fees/100).toFixed(2),(e.gp/100).toFixed(2),o.pay,o.ret?'retour-'+o.ret.status:o.status,o.eta||'std',dueBy(o).toISOString().slice(0,10),o.carrier||'',o.track||''])});
   const csv=rows.map(r=>r.map(v=>/[",;\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='warmenzacht-bestellingen.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 
