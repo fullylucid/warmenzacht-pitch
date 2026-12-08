@@ -361,11 +361,39 @@ dialog::backdrop{background:rgba(34,25,18,.5)}
 @media (max-width:840px){.co-grid{grid-template-columns:1fr;padding:18px 18px 28px}.co-sum{position:static;order:-1}}
 @media (max-width:420px){.two{grid-template-columns:1fr}}
 
-/* ---- motion: scroll reveals (pure CSS; never gates content) ---- */
+/* ---- motion (DESIGN-STANDARD §5.1): scroll reveal + scroll fade, pure CSS on the view timeline ----
+   Items and text rise in as they enter from the bottom and fade as they slide up under the sticky category
+   bar (the second timeline is inset 64px at the top for it). Compositor-only (opacity, transform). With
+   reduced motion, or a browser without view timelines, nothing animates and everything is simply there. */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .reveal{animation:rise both var(--settle);animation-timeline:view();animation-range:entry 0% entry 50%}
-    @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+    /* ranges use "cover" so every element reveals over the same scroll distance (~a fifth of the
+       viewport), whatever its height; "entry" made one-line headings pop in within 40px */
+    .reveal,.story-grid>img{
+      animation:wz-rise linear both,wz-fade linear forwards;
+      animation-timeline:view(),view(block 64px 0px);
+      animation-range:cover 0% cover 22%,cover 78% cover 100%}
+    .ruled,.circles,.promise li,.story-copy>*,.assure li,.wd{
+      animation:wz-lift linear both,wz-fade linear forwards;
+      animation-timeline:view(),view(block 64px 0px);
+      animation-range:cover 0% cover 18%,cover 80% cover 100%}
+    .hero-in{animation:wz-fade linear forwards;animation-timeline:view(block 64px 0px);animation-range:exit 0% exit 90%}
+    /* sibling stagger, capped at 4 steps */
+    .promise li:nth-child(2),.assure li:nth-child(2),.story-copy>:nth-child(2){animation-range:cover 2.5% cover 20.5%,cover 80% cover 100%}
+    .promise li:nth-child(3),.assure li:nth-child(3),.story-copy>:nth-child(3){animation-range:cover 5% cover 23%,cover 80% cover 100%}
+    .promise li:nth-child(4),.assure li:nth-child(4),.story-copy>:nth-child(4){animation-range:cover 7.5% cover 25.5%,cover 80% cover 100%}
+    /* product grid: later columns in a row trail a little (2 / 3 / 4 columns) */
+    @media (max-width:599px){.grid .card:nth-child(2n){animation-range:cover 3% cover 25%,cover 78% cover 100%}}
+    @media (min-width:600px) and (max-width:1099px){
+      .grid .card:nth-child(3n+2){animation-range:cover 2.5% cover 24.5%,cover 78% cover 100%}
+      .grid .card:nth-child(3n){animation-range:cover 5% cover 27%,cover 78% cover 100%}}
+    @media (min-width:1100px){
+      .grid .card:nth-child(4n+2){animation-range:cover 2% cover 24%,cover 78% cover 100%}
+      .grid .card:nth-child(4n+3){animation-range:cover 4% cover 26%,cover 78% cover 100%}
+      .grid .card:nth-child(4n){animation-range:cover 6% cover 28%,cover 78% cover 100%}}
+    @keyframes wz-rise{from{opacity:0;transform:translateY(40px) scale(.97)}}
+    @keyframes wz-lift{from{opacity:0;transform:translateY(20px)}}
+    @keyframes wz-fade{to{opacity:0;transform:translateY(-16px)}}
   }
 }
 #collectie:has(#f-morgen:checked) .card:not([data-cat~=morgen]),#collectie:has(#f-plaids:checked) .card:not([data-cat~=plaids]),#collectie:has(#f-bedlinnen:checked) .card:not([data-cat~=bedlinnen]),#collectie:has(#f-dekbedden:checked) .card:not([data-cat~=dekbedden]),#collectie:has(#f-bescherming:checked) .card:not([data-cat~=bescherming]),#collectie:has(#f-kussens:checked) .card:not([data-cat~=kussens]),#collectie:has(#f-handdoeken:checked) .card:not([data-cat~=handdoeken]),#collectie:has(#f-badjassen:checked) .card:not([data-cat~=badjassen]){display:none}
@@ -651,7 +679,7 @@ dialog::backdrop{background:rgba(34,25,18,.5)}
 <section class="story" aria-labelledby="story-h">
   <div class="story-grid">
     <img src="img/story-1200.webp" srcset="img/story-600.webp 600w, img/story-1200.webp 1200w" sizes="(max-width:840px) 100vw, 50vw" width="1200" height="1000" loading="lazy" decoding="async" alt="Gestapelde wollen dekbedden in zacht licht" data-en-alt="Stacked wool duvets in soft light">
-    <div class="story-copy reveal">
+    <div class="story-copy">
       <div class="eyebrow" data-en="Our name">Onze naam</div>
       <h2 id="story-h" data-en-html="Warm <em>and</em> soft.">Warm <em>en</em> zacht.</h2>
       <p data-en="That is what Warmenzacht means, and it is the only test a piece has to pass: does it make the house warmer, or softer?">Dat is wat Warmenzacht betekent, en het is de enige toets die een stuk moet doorstaan: maakt het het huis warmer, of zachter?</p>

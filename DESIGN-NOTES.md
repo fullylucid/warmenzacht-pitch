@@ -1,4 +1,4 @@
-# Warmenzacht: design notes (draft 3, 2026-12-08)
+# Warmenzacht: design notes (draft 4, 2026-12-08)
 
 ## Design cue (law 6): the client's own reference
 The brief's design-cue file arrived as a screenshot uploaded through the Merritt console
@@ -134,6 +134,26 @@ in the authoring source, on top of the list data, so each fact can be traced to 
 - **Rights:** the deck is the supplier's catalogue, supplied by the client for this shop. Confirm the supplier
   allows resellers to use its imagery (usual, but put it in writing).
 
+## Motion (draft 4): scroll reveal and scroll fade
+Pure CSS on the view timeline (DESIGN-STANDARD §5.1); no script; Safari 26+, Chrome and Edge run it, others simply
+show the page.
+- **What moves:** product cards, homepage tiles and the story image rise in (40 px, 97% scale → in place). Section
+  headings, the filter circles, the promise strip, the story copy and the service column lift in (20 px).
+- **How they leave:** everything fades and drifts up 16 px as it slides under the sticky category bar. The
+  second timeline is inset 64 px at the top for the bar. The hero text fades as you scroll past it.
+- **Ranges use `cover`, not `entry`:** every element reveals over the same scroll distance (about a fifth of the
+  viewport). With `entry`, a one-line heading finished its reveal within 40 px and read as a pop.
+- **Stagger:** later columns in a product row trail a little (2/3/4 columns by width). Sibling text (promise
+  strip, service list, story copy) steps in up to 4 beats.
+- **Hard switch:** all of it sits inside `prefers-reduced-motion: no-preference` and `@supports
+  (animation-timeline: view())`. Reduced motion or no support means the static page, fully visible.
+  Opacity and transform only, so no layout shift.
+- **Test note:** scripted checks must scroll with `behavior:'instant'`. `html{scroll-behavior:smooth}` otherwise
+  leaves the page mid-scroll when values are read.
+- **Measured (Chromium):** a card entering at the bottom edge sits at 0.26 opacity, the next column at 0. In view:
+  1.0. Bottom edge 150 px from the top: 0.31; at 90 px: 0.13. **Verify the feel on Schyler's iPad** (A12X, Safari
+  26.5): Safari may run these on the main thread.
+
 ## What is real and what is illustrative
 - **Real:** the 40 products, their materials, weights, sizes and packaging (the list); colour
   names, descriptions and product photos (the deck); and the delivery windows (client directive).
@@ -172,7 +192,7 @@ shop appear in the Linnenboek **live**, across tabs.
 - **Entity:** "LLC" in the brief; a Dutch business would normally be a BV or eenmanszaak (sole
   proprietorship).
 
-## Gate evidence (draft 3)
+## Gate evidence (draft 3, re-run for draft 4)
 - **Width law:** pass at 390/834/1280 on the store, the next-day and 12-colour product pages, the 4-size product
   page, basket, checkout and back office (Chromium). WebKit can't run on this box. **Verify on Schyler's iPad Safari.**
 - **axe-core:** 0 violations across 3 widths × 6 states (store, 2 product pages, basket, checkout, back office).
@@ -182,7 +202,10 @@ shop appear in the Linnenboek **live**, across tabs.
   The basket shows a window per line; checkout shows mixed / next / BE-abroad correctly. The order carries
   `eta` per order and per line; the Linnenboek shows the promise, deliver-by date and next-day count, live.
 - **JS off:** 40 cards, product pages open and keep their images, category filters work.
-- **Reduced motion:** 0 animations, 0 hidden reveals. **Feed blocked:** amber, seeded 6°. **Feed live:** green.
+- **Reduced motion:** 0 animations, 0 hidden reveals (121 scroll-linked animations run with motion allowed).
+  **Feed blocked:** amber, seeded 6°. **Feed live:** green.
+- **Draft 4 re-run:** CWV LCP ≈ 0.54 s · CLS 0.008 flat through a full scroll with motion on · tap ≈ 51 ms; axe 0;
+  width law pass; e2e pass; impeccable unchanged.
 - **Page weight:** index.html 364 KB (49 KB gzipped) for 40 inline product pages.
 
 ## Kit learnings (carried from draft 1, for the console lead)
