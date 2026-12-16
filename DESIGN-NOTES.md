@@ -87,7 +87,7 @@ in the authoring source, on top of the list data, so each fact can be traced to 
 - **What the deck added:** colour names for 31 products (now selectable), real product photos, descriptions
   (Sugar for outdoors, wool cool in summer and warm in winter, Balance a four-season duvet, protectors noiseless),
   OEKO-TEX Standard 100 where the deck shows the badge (Every Day, Royal, Cotton Bee, Bellissima, Bella, Merilin
-  robe, Chic; shown as "volgens de leverancier", per the supplier), and rPET (recycled polyester) where it says so.
+  robe, Chic; shown as "getest op schadelijke stoffen", tested for harmful substances), and recycled polyester where it says so.
   It also settled two questions from the list: the **Every Day fitted sheet** comes in 90/160/200 × 200 (three
   sizes for the three prices), and **Relax vs Balance** differ (Relax: peach-touch special weave; Balance:
   embossed, four seasons).
@@ -109,13 +109,26 @@ in the authoring source, on top of the list data, so each fact can be traced to 
 - **OEKO-TEX:** certificate numbers are needed before the badge claim goes live.
 - **Doubleface bedspread:** the list says "IN STOCK END OF THE YEAR". It shows 5–7 days per the directive, which
   over-promises if it sells before stock lands.
-- **Boho / Merilin / Bellissima / Mystic / Betty:** the deck's photos show the difference (relief patterns), but
-  the shop's short descriptions still lean on weight and colour count.
+- **Boho / Merilin / Bellissima / Mystic / Betty:** the deck's photos show the difference (relief patterns); the
+  shop names Merilin's floral and Betty's herringbone relief. Boho and Bellissima both read as thick terry.
 - **Sierkussen Lama** (cushion) shares a name with the next-day Plaid Lama but is **5–7 days**. The directive
   names blankets only.
 - **Next-day details:** order cut-off time, weekends, and whether BE/DE get anything faster than 5–7 days.
   Mixed baskets are shown as arriving partly tomorrow; confirm split shipments (and their cost) are intended.
 - **Gaps in the list's numbering** (rows 8, 9, 22, 25, 28, 38): deliberately dropped, or missing?
+
+## Copy (2026-12-15, Zach's direction): a luxury shop, not a wholesale catalogue
+- **No weight and no packaging** anywhere a customer looks: not in the spec list, the card line, the description or
+  the alt text. The list's g/m² and packaging data stay in the private authoring source.
+- **Plain words for the supplier's terms:** rPET → recycled polyester · Watersave, babyface, "special weave" → dropped ·
+  4D nano filling → light, airy fibre filling · peach touch → peach-soft · laminated → backed with · eco wool →
+  wool-look fleece · corner depth → "Past op: matrassen tot 25 cm dik" (Fits) · "per the supplier" → dropped.
+- **Kept on purpose:** fibre composition (100% katoen, 100% polyester): EU Regulation 1007/2011 requires it before a
+  distance sale. Thread count, because shoppers for bed linen look for it.
+- **Colour counts** were removed where the text and the colour choices disagreed (Every Day says twelve and shows 11;
+  Mystic 8 vs 9; Bellissima 4 vs 5; Classic 10 vs 12). The question to the client stands (above).
+- **OEKO-TEX** now reads as a plain claim, so the certificate numbers (above) gate it going live.
+- The demo line in the footer still names the supplier list; it goes with the rest of the demo labelling at launch.
 
 ## Photography
 - **Product photos: the supplier's own**, taken from the deck's embedded images (322 extracted; cutouts
@@ -155,7 +168,7 @@ show the page.
   26.5): Safari may run these on the main thread.
 
 ## What is real and what is illustrative
-- **Real:** the 40 products, their materials, weights, sizes and packaging (the list); colour
+- **Real:** the 40 products, their materials and sizes (the list); colour
   names, descriptions and product photos (the deck); and the delivery windows (client directive).
 - **Illustrative:** selling prices (indicative), the Linnenboek's unit costs (sample values: the real purchase
   prices stay out of this public demo), the hero and kids-protector stock photos, stock levels, seeded orders, and
