@@ -59,8 +59,11 @@ shows a 5–7 day window.** Draft 3 replaces draft 2's 12 invented samples with 
 - **Product page:** a delivery panel above the description, plus a `Levering` spec row.
 - **Basket and checkout:** each line shows its own window. The Standard delivery option names this basket's
   window: all next-day → "Morgen in huis"; mixed → "Deels morgen, de rest binnen 5–7 dagen"; otherwise
-  "5–7 dagen". BE/DE → "5–7 dagen; morgen in huis geldt alleen binnen Nederland".
-- **Order record:** each order carries `eta` (`next` / `mixed` / `std` / `abroad`) and each line its own.
+  "5–7 dagen".
+- **Netherlands only** (Zach, 2026-12-15, via the studio lead: no delivery to Belgium or Germany). Checkout has no
+  country choice, only "We bezorgen binnen Nederland"; the promise strip says "Bezorging in NL" and the 5–7 day panel
+  "Bezorgd in heel Nederland". The Linnenboek seeds Dutch towns only and picks PostNL or DHL without regard to country.
+- **Order record:** each order carries `eta` (`next` / `mixed` / `std`; an `abroad` order saved before 2026-12-15 is re-read from its lines) and each line its own.
 - **Linnenboek:** unshipped orders show the promise and a **deliver-by date** (next-day +1 day, otherwise +7).
   The "To ship" KPI counts how many orders are next-day. The stock table flags the 7 next-day lines, because a
   stock-out there breaks the promise. The CSV gains `delivery` and `due_by`.
@@ -113,7 +116,7 @@ in the authoring source, on top of the list data, so each fact can be traced to 
   shop names Merilin's floral and Betty's herringbone relief. Boho and Bellissima both read as thick terry.
 - **Sierkussen Lama** (cushion) shares a name with the next-day Plaid Lama but is **5–7 days**. The directive
   names blankets only.
-- **Next-day details:** order cut-off time, weekends, and whether BE/DE get anything faster than 5–7 days.
+- **Next-day details:** order cut-off time and weekends.
   Mixed baskets are shown as arriving partly tomorrow; confirm split shipments (and their cost) are intended.
 - **Gaps in the list's numbering** (rows 8, 9, 22, 25, 28, 38): deliberately dropped, or missing?
 
@@ -187,7 +190,7 @@ shop appear in the Linnenboek **live**, across tabs.
 | Brief asks | Draft 3 |
 |---|---|
 | Gallery of products, 3–5 pictures each | 40 products from the supplier list, 3–5 views each, from the supplier's own photos (one product uses stock). The card shows a second photo on hover. The product page is a swipe gallery with thumbnails, prev/next and arrow keys, and it also works with JS off (`:target`). |
-| Cart and checkout | Basket drawer; checkout with NL/BE/DE postcodes, standard/evening delivery, iDEAL \| Wero / card / Bancontact / Klarna, and a VAT split. |
+| Cart and checkout | Basket drawer; checkout with Dutch postcodes, standard/evening delivery, iDEAL \| Wero / card / Bancontact / Klarna, and a VAT split. |
 | Secure payments | Demo: test step. **Production: Mollie hosted checkout** (Dutch-first methods; card and bank data never touch our server, PCI SAQ-A; status by webhook). Stripe Checkout is the alternative. |
 | Back office: sales, profits, shipping, returns | `beheer/` (Het Linnenboek, same palette): KPIs, revenue chart, profit build-up, order and shipping flow with tracking, returns flow, stock cover with reorder flags, CSV export. |
 | Dutch law | **Herroepingsknop** (one-click withdrawal button, required since 25 June 2026): `#ontbinden`, linked from the order confirmation, the menu and the footer, and feeding the returns ledger. Prices incl. 21% VAT, 14-day cooling-off period. |
@@ -212,7 +215,7 @@ shop appear in the Linnenboek **live**, across tabs.
 - **impeccable 3.3.1:** 0 hard-fail findings; only the documented exception classes (`.impeccable/config.json`).
 - **CWV** (390, 4× CPU, slow network, 3 runs): LCP ≈ 0.53 s · CLS ≤ 0.009, flat through a full scroll · tap ≈ 50 ms.
 - **End-to-end:** 7 next-day cards and the 33 others at 5–7 days. The "Morgen in huis" filter shows exactly the 7.
-  The basket shows a window per line; checkout shows mixed / next / BE-abroad correctly. The order carries
+  The basket shows a window per line; checkout shows mixed / next correctly (re-run 2026-12-15 for NL-only delivery). The order carries
   `eta` per order and per line; the Linnenboek shows the promise, deliver-by date and next-day count, live.
 - **JS off:** 40 cards, product pages open and keep their images, category filters work.
 - **Reduced motion:** 0 animations, 0 hidden reveals (121 scroll-linked animations run with motion allowed).
