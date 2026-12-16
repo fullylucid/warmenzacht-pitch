@@ -281,7 +281,7 @@ const CAT={
 const CATN={plaids:["Plaids","Throws"],bedlinnen:["Bedlinnen","Bed linen"],dekbedden:["Dekbedden","Duvets"],bescherming:["Beschermers","Protectors"],kussens:["Sierkussens","Cushions"],handdoeken:["Handdoeken","Towels"],badjassen:["Badjassen","Bathrobes"]};
 /* assumptions (estimates — confirm with the client's contracts) */
 const SHIPCOST={std:525,eve:750};           // what the carrier charges per parcel
-const FEE={ideal:[0,29],card:[180,25],bancontact:[0,39],klarna:[299,35]}; // [basis points*0.01 %, fixed cents]
+const FEE={ideal:[0,29],card:[180,25],klarna:[299,35]}; // [basis points*0.01 %, fixed cents]
 const fee=(m,tot)=>{const f=FEE[m]||FEE.ideal;return Math.round(tot*f[0]/10000)+f[1]};
 
 const T={
@@ -289,17 +289,17 @@ const T={
   pl:[['Omzet incl. btw'],['btw 21%'],['Omzet excl. btw'],['Inkoopwaarde'],['Verzendkosten (vervoerder)'],['Transactiekosten (geschat)'],['Brutowinst']],
   all:'Alle',betaald:'Betaald',ingepakt:'Ingepakt',verzonden:'Verzonden',bezorgd:'Bezorgd',retour:'Retour',aangemeld:'Aangemeld',ontvangen:'Ontvangen',terugbetaald:'Terugbetaald',check:'Controleren',
   pack:'Inpakken',send:'Verzenden',deliver:'Bezorgd',receive:'Ontvangen',refund:'Terugbetalen',newb:'Nieuw',unknown:'bestelling niet gevonden',items:'art.',
-  method:{ideal:'iDEAL | Wero',card:'Creditcard',bancontact:'Bancontact',klarna:'Klarna'},
+  method:{ideal:'iDEAL | Wero',card:'Creditcard',klarna:'Klarna'},
   ship:{std:'Standaard',eve:'Avond'},eta:{next:'Morgen in huis',mixed:'Deels morgen',std:'5–7 dagen'},by:'uiterlijk {d}',nextq:'{n} morgen in huis',nextTag:'Morgen',cover:'{d} dagen',reorder:'Bijbestellen',none:'Geen',
-  assume:['Kostprijzen: voorbeeldwaarden; de echte inkoopprijzen komen erin zodra het beheer achter een inlog staat','Verkoopprijzen indicatief, tot de klant ze vaststelt','Levering: 7 plaids morgen in huis (binnen Nederland), al het andere 5–7 dagen','Verzendkosten vervoerder: € 5,25 standaard, € 7,50 avond per pakket','iDEAL | Wero € 0,29 · Bancontact € 0,39 · creditcard 1,8% + € 0,25 · Klarna 2,99% + € 0,35','Teruggestuurde artikelen gaan terug in de voorraad'],
+  assume:['Kostprijzen: voorbeeldwaarden; de echte inkoopprijzen komen erin zodra het beheer achter een inlog staat','Verkoopprijzen indicatief, tot de klant ze vaststelt','Levering: 7 plaids morgen in huis (binnen Nederland), al het andere 5–7 dagen','Verzendkosten vervoerder: € 5,25 standaard, € 7,50 avond per pakket','iDEAL | Wero € 0,29 · creditcard 1,8% + € 0,25 · Klarna 2,99% + € 0,35','Teruggestuurde artikelen gaan terug in de voorraad'],
   resetq:'Nogmaals tikken om testbestellingen te wissen',lab:{o:'Bestelling',d:'Datum',c:'Klant',i:'Artikelen',t:'Totaal',p:'Betaling',s:'Status',z:'Zending',r:'Retour',g:'Gemeld',b:'Terugbetaling',a:'Artikel',v:'Op voorraad',k:'Verkocht',e:'Dekking'}},
  en:{rev:'Revenue excl. VAT',gp:'Gross profit',margin:'margin',orders:'Orders',aov:'Avg. order value',incl:'incl. VAT',toship:'To ship',paidpack:'paid or packed',ret:'Open returns',retsub:'reported or in transit',d:'days',perDay:'per day',perWeek:'per week',week:'week of',
   pl:[['Revenue incl. VAT'],['VAT 21%'],['Revenue excl. VAT'],['Cost of goods'],['Shipping (carrier)'],['Transaction fees (est.)'],['Gross profit']],
   all:'All',betaald:'Paid',ingepakt:'Packed',verzonden:'Shipped',bezorgd:'Delivered',retour:'Return',aangemeld:'Reported',ontvangen:'Received',terugbetaald:'Refunded',check:'Check',
   pack:'Pack',send:'Ship',deliver:'Delivered',receive:'Receive',refund:'Refund',newb:'New',unknown:'order not found',items:'items',
-  method:{ideal:'iDEAL | Wero',card:'Credit card',bancontact:'Bancontact',klarna:'Klarna'},
+  method:{ideal:'iDEAL | Wero',card:'Credit card',klarna:'Klarna'},
   ship:{std:'Standard',eve:'Evening'},eta:{next:'Next-day',mixed:'Partly next-day',std:'5–7 days'},by:'by {d}',nextq:'{n} next-day',nextTag:'Next-day',cover:'{d} days',reorder:'Reorder',none:'None',
-  assume:['Unit costs: sample values; the real purchase prices go in once the back office is behind a login','Selling prices indicative, until the client sets them','Delivery: 7 throws next-day (within the Netherlands), everything else 5–7 days','Carrier cost: €5.25 standard, €7.50 evening per parcel','iDEAL | Wero €0.29 · Bancontact €0.39 · card 1.8% + €0.25 · Klarna 2.99% + €0.35','Returned items go back into stock'],
+  assume:['Unit costs: sample values; the real purchase prices go in once the back office is behind a login','Selling prices indicative, until the client sets them','Delivery: 7 throws next-day (within the Netherlands), everything else 5–7 days','Carrier cost: €5.25 standard, €7.50 evening per parcel','iDEAL | Wero €0.29 · card 1.8% + €0.25 · Klarna 2.99% + €0.35','Returned items go back into stock'],
   resetq:'Tap again to clear test orders',lab:{o:'Order',d:'Date',c:'Customer',i:'Items',t:'Total',p:'Payment',s:'Status',z:'Shipment',r:'Return',g:'Reported',b:'Refund',a:'Item',v:'In stock',k:'Sold',e:'Cover'}}
 };
 let lang='nl',days=30,otab='all',olimit=12;

@@ -190,7 +190,7 @@ shop appear in the Linnenboek **live**, across tabs.
 | Brief asks | Draft 3 |
 |---|---|
 | Gallery of products, 3–5 pictures each | 40 products from the supplier list, 3–5 views each, from the supplier's own photos (one product uses stock). The card shows a second photo on hover. The product page is a swipe gallery with thumbnails, prev/next and arrow keys, and it also works with JS off (`:target`). |
-| Cart and checkout | Basket drawer; checkout with Dutch postcodes, standard/evening delivery, iDEAL \| Wero / card / Bancontact / Klarna, and a VAT split. |
+| Cart and checkout | Basket drawer; checkout with Dutch postcodes, standard/evening delivery, iDEAL \| Wero / card / Klarna (Bancontact removed 2026-12-15 with Belgian delivery), and a VAT split. |
 | Secure payments | Demo: test step. **Production: Mollie hosted checkout** (Dutch-first methods; card and bank data never touch our server, PCI SAQ-A; status by webhook). Stripe Checkout is the alternative. |
 | Back office: sales, profits, shipping, returns | `beheer/` (Het Linnenboek, same palette): KPIs, revenue chart, profit build-up, order and shipping flow with tracking, returns flow, stock cover with reorder flags, CSV export. |
 | Dutch law | **Herroepingsknop** (one-click withdrawal button, required since 25 June 2026): `#ontbinden`, linked from the order confirmation, the menu and the footer, and feeding the returns ledger. Prices incl. 21% VAT, 14-day cooling-off period. |
