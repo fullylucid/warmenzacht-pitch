@@ -132,6 +132,10 @@ in the authoring source, on top of the list data, so each fact can be traced to 
   Mystic 8 vs 9; Bellissima 4 vs 5; Classic 10 vs 12). The question to the client stands (above).
 - **OEKO-TEX** now reads as a plain claim, so the certificate numbers (above) gate it going live.
 - The demo line in the footer still names the supplier list; it goes with the rest of the demo labelling at launch.
+- **Hero (2026-12-18, Zach picked line A of three):** "Essentials, / in hun zachtste vorm." (EN "Essentials, / in
+  their softest form.") with "Plaids, bedlinnen en badtextiel, gekozen op hoe ze voelen." (EN "Throws, bed linen and
+  bath, chosen for how they feel."). The heading box went from 16ch to 20ch and the phone size from 11vw to 10vw so
+  it stays two lines from 360 px up, in both languages; the subline uses `text-wrap: pretty` so no word sits alone.
 
 ## Photography
 - **Product photos: the supplier's own**, taken from the deck's embedded images (322 extracted; cutouts

@@ -102,14 +102,14 @@ p{margin:0}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,238,230,.94) 0%,rgba(246,238,230,.78) 32%,rgba(246,238,230,0) 60%)}
 .hero-in{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(480px,44vw,620px);padding-top:56px;padding-bottom:56px}
-.hero h1{font-size:clamp(44px,5vw,66px);line-height:1.06;letter-spacing:-.005em;max-width:16ch}
-.hero-sub{font:italic 400 clamp(20px,2.2vw,26px)/1.35 var(--serif);color:var(--ink);margin:18px 0 30px;max-width:24ch}
+.hero h1{font-size:clamp(44px,5vw,66px);line-height:1.06;letter-spacing:-.005em;max-width:20ch}
+.hero-sub{font:italic 400 clamp(20px,2.2vw,26px)/1.35 var(--serif);color:var(--ink);margin:18px 0 30px;max-width:24ch;text-wrap:pretty}
 @media (max-width:840px){
   .hero picture{position:static}
   .hero img{height:auto;aspect-ratio:4/3;object-position:70% 50%}
   .hero-shade{display:none}
   .hero-in{min-height:0;padding-top:28px;padding-bottom:34px;background:var(--cream)}
-  .hero h1{font-size:clamp(40px,11vw,56px)}
+  .hero h1{font-size:clamp(34px,10vw,56px)}
   .hero-sub{margin:12px 0 24px}
 }
 /* LIVE: weather outside, De Bilt */
@@ -466,8 +466,8 @@ dialog::backdrop{background:rgba(34,25,18,.5)}
   <picture><source media="(max-width:840px)" srcset="img/hero-800.webp"><img src="img/hero-1600.webp" width="1600" height="800" alt="Slaapkamer in warm ochtendlicht: lamp, takje in een vaas en wit bedlinnen" data-en-alt="Bedroom in warm morning light: lamp, a sprig in a vase and white bed linen"></picture>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
-    <h1 data-en-html="Every day,<br>a little softer.">Elke dag<br>een beetje zachter.</h1>
-    <p class="hero-sub" data-en="Throws, bedding and bath for the grey half of the year.">Plaids, beddengoed en badtextiel voor het grijze halfjaar.</p>
+    <h1 data-en-html="Essentials,<br>in their softest form.">Essentials,<br>in hun zachtste vorm.</h1>
+    <p class="hero-sub" data-en="Throws, bed linen and bath, chosen for how they feel.">Plaids, bedlinnen en badtextiel, gekozen op hoe ze voelen.</p>
     <a class="btn btn-primary" href="#collectie"><span data-en="Explore the collection">Bekijk de collectie</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <aside class="wx" id="wx" aria-label="Het weer buiten" data-en-aria="The weather outside">
       <div class="wx-row">
