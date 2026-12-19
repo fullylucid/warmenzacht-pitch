@@ -95,6 +95,8 @@ p{margin:0}
   .cats ul{justify-content:flex-start;gap:18px;padding:0 24px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .cats a{font-size:13.5px}
 }
+/* small phones (360, 375): the wordmark and language switch otherwise push the bag past the edge */
+@media (max-width:380px){.logo .wm{font-size:24px}.util .wrap{gap:8px}.lang button{min-width:36px}}
 
 /* ---- hero: full-bleed photograph, text on the light side ---- */
 .hero{position:relative;background:#E9DCCF;overflow:clip}
