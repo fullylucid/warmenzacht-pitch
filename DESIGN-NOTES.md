@@ -120,6 +120,35 @@ in the authoring source, on top of the list data, so each fact can be traced to 
   Mixed baskets are shown as arriving partly tomorrow; confirm split shipments (and their cost) are intended.
 - **Gaps in the list's numbering** (rows 8, 9, 22, 25, 28, 38): deliberately dropped, or missing?
 
+## Client answers (Zach on the console form, recorded 2026-12-16, applied 2026-12-18)
+Processed from the studio lead's record (ledger 619819). These settle several questions in the catalogue list above.
+- **Contact (Q4):** service@warmenzacht.nl, in the service block ("Vragen?") and the footer. No phone number.
+- **Business form (Q5):** eenmanszaak (sole trader), in the footer line. The demo has no terms page or invoice yet;
+  both must say it when written, with the KvK number, VAT number and the address (Q3, still open).
+- **Shipping (Q12, Q13):** standard delivery €6.95, the only option; evening delivery is gone from checkout and from
+  the Linnenboek's seeded orders. Orders saved earlier with evening delivery still show it by name.
+- **Two parcels (Q10, as built):** the Linnenboek now costs a mixed order as two carrier parcels (€5.25 each).
+- **Returns (Q15, Q16):** Warmenzacht pays the return postage when the item goes back to the trading address within
+  14 days of withdrawing (the service block and the withdrawal confirmation say so). How it pays (a prepaid
+  label or a refund of the postage) is not settled.
+- **Doubleface bedspread (Q65):** "Binnenkort verkrijgbaar" / "Coming soon" on the card, the delivery panel and the
+  spec row, and it cannot be ordered: the button is disabled and an older basket line for it is dropped. The
+  Linnenboek shows it as "Binnenkort" with 0 in stock and seeds no orders for it.
+- **Colours (Q67–Q75):** all catalogue colours, which is what the shop already offered for the nine products.
+- **Sizes (Q81–Q83):** Lama cushion 45 × 45; Royal duvet covers 150 × 210 (3-piece) and 220 × 240 (4-piece);
+  Doubleface 150 × 200 and 200 × 215. Prices per option are unchanged.
+- **Designs (Q84–Q86):** only what the catalogue shows. A "Dessin" choice with a swatch per design: Sherpa 4 (Ruit,
+  Mozaïek, Streep, Salie), Accent 4 (Granaatappel, Kaki, Paarse bloem, Groen blad), Doubleface 6 (Harlekijn,
+  Ornament, Zigzag, Ginkgo, Paisley, Bloemen). The catalogue numbers the designs; the names are ours, from what
+  each print shows. Picking a design moves the gallery to its photo. The deck photographs only the Doubleface's
+  Zigzag, so the other five come from the deck's print strips: a fourth gallery image shows all six. Swatches:
+  `img/p/<sku>-d<n>-96.webp`.
+- **Confirmed as built:** Dutch and English (Q6), Klarna (Q17), Lama cushion 5–7 days (Q64), the skipped list rows were
+  dropped on purpose (Q66), photo permission in writing (Q87).
+- **Still open:** Q3 address, Q8 weekend orders, Q14 free-shipping amount (€150 stays a sample), Q18 payment
+  provider, Q59, Q61, Q63, and Q62 (Merilin: Zach says the catalogue's hooded waffle robe is not Merilin; the shop
+  is unchanged until the lead has his answer).
+
 ## Copy (2026-12-15, Zach's direction): a luxury shop, not a wholesale catalogue
 - **No weight and no packaging** anywhere a customer looks: not in the spec list, the card line, the description or
   the alt text. The list's g/m² and packaging data stay in the private authoring source.
@@ -200,14 +229,14 @@ shop appear in the Linnenboek **live**, across tabs.
 | Dutch law | **Herroepingsknop** (one-click withdrawal button, required since 25 June 2026): `#ontbinden`, linked from the order confirmation, the menu and the footer, and feeding the returns ledger. Prices incl. 21% VAT, 14-day cooling-off period. |
 
 ## Facts to confirm with the client before production
-- **Legal and contact details:** KvK (Chamber of Commerce) number, VAT number, trading address and a
-  service contact. All are required on a Dutch webshop; the footer currently says "volgen bij
+- **Legal and contact details:** KvK (Chamber of Commerce) number, VAT number and trading address (the service
+  contact and the business form are answered, above). All are required on a Dutch webshop; the footer currently says "volgen bij
   livegang" ("to follow at launch").
 - **Catalogue:** selling prices, plus the list/deck questions above.
-- **Shipping:** carrier and rates, free-shipping threshold (the reference says €50; this draft uses €150
-  as a sample), whether evening delivery is offered.
-- **Returns:** who pays return shipping.
-- **Payments:** whether Klarna is offered.
+- **Shipping:** carrier, and the free-shipping threshold (the reference says €50; this draft uses €150
+  as a sample). Rate and evening delivery are answered (above).
+- **Returns:** answered (Warmenzacht pays, above); how it pays is open.
+- **Payments:** Klarna is answered (yes); the payment provider is open.
 - **Languages:** NL+EN is built.
 - **Entity:** "LLC" in the brief; a Dutch business would normally be a BV or eenmanszaak (sole
   proprietorship).
